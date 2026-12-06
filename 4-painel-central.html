@@ -1,0 +1,1295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Painel Central · Sistema Integrado</title>
+<style>
+:root{--bg:#f4f2ec;--card:#fff;--ink:#1b1d25;--mut:#6b7080;--line:#e7e3d9;--soft:#f0ede4;--ac:#3b5bdb;--at:#e8590c;--pe:#0f9a78;--ge:#7048c9;--ok:#2b9a46;--warn:#d98200;--bad:#d63636;--r:14px;--sh:0 1px 2px rgba(25,25,35,.05),0 8px 24px rgba(25,25,35,.05);--c:var(--ge)}
+@media(prefers-color-scheme:dark){:root{--bg:#121419;--card:#1b1e26;--ink:#eceef4;--mut:#99a0b0;--line:#2a2e39;--soft:#242834;--ac:#8aa0ff;--at:#ff9a5c;--pe:#43d3aa;--ge:#b196ff;--ok:#5ccb72;--warn:#ffc04d;--bad:#ff7070;--sh:none}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+.ar-academico{--c:var(--ac)}.ar-atletica{--c:var(--at)}.ar-pessoal{--c:var(--pe)}.ar-geral{--c:var(--ge)}
+h1,h2,h3{margin:0;letter-spacing:-.01em}h3{font-size:15px}small,.small{font-size:12.5px}.dim{color:var(--mut)}.sp{flex:1}.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer}a{color:var(--c)}
+/* topo */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 20px;background:var(--card);border-bottom:3px solid var(--c);box-shadow:var(--sh)}
+.brand{display:flex;flex-direction:column;line-height:1.15}.brand b{font-size:17px;color:var(--c)}.brand small{color:var(--mut)}
+.pnav{display:flex;gap:4px;flex-wrap:wrap}.pnav a{padding:6px 11px;border-radius:99px;text-decoration:none;color:var(--ink);font-size:13.5px;border:1px solid transparent}
+.pnav a:hover{background:var(--soft)}.pnav a.on{background:var(--c);color:#fff;font-weight:600}
+.tools{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.stamp{font-size:12px;color:var(--ok)}.stamp.bad{color:var(--bad)}
+.menu{position:relative}.menu summary{list-style:none}.menu summary::-webkit-details-marker{display:none}
+.menu .mi{position:absolute;right:0;top:110%;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);min-width:270px;padding:6px;z-index:40;display:flex;flex-direction:column}
+.menu .mi button{background:none;border:0;text-align:left;padding:9px 10px;border-radius:8px}.menu .mi button:hover{background:var(--soft)}
+.banners{padding:0 20px}.bn{margin-top:10px;padding:10px 14px;border-radius:10px;font-size:13.5px;border:1px solid var(--line);background:var(--card)}
+.bn.info{background:color-mix(in srgb,var(--ac) 10%,var(--card))}.bn.warn{background:color-mix(in srgb,var(--warn) 14%,var(--card))}.bn.bad{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}
+.lnk{background:none;border:0;padding:0;color:var(--c);text-decoration:underline;cursor:pointer}
+.tabs{display:flex;gap:2px;overflow-x:auto;padding:12px 20px 0;scrollbar-width:thin;border-bottom:1px solid var(--line);margin-top:10px}
+.tab{white-space:nowrap;padding:8px 13px;border-radius:10px 10px 0 0;text-decoration:none;color:var(--mut);font-size:14px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab:hover{color:var(--ink);background:var(--soft)}.tab.on{color:var(--c);font-weight:700;border-bottom-color:var(--c);background:var(--card)}.tsep{width:1px;background:var(--line);margin:6px 6px}
+.view{padding:18px 20px 60px;max-width:1500px;margin:0 auto}.stack{display:flex;flex-direction:column;gap:16px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.g12{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media(max-width:980px){.g2,.g3,.g12{grid-template-columns:1fr}}
+/* cartões */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);min-width:0}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 16px 4px}.cb{padding:10px 16px 16px}.card>.cb+.cb{padding-top:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:11px 14px}.kpi.clk{cursor:pointer}.kpi.clk:hover{background:var(--soft)}
+.kl{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}.kv{font-size:26px;font-weight:700;line-height:1.15;margin-top:2px}.ks{font-size:12.5px;color:var(--mut)}
+.kpi.t-bad{border-left-color:var(--bad)}.kpi.t-bad .kv{color:var(--bad)}.kpi.t-warn{border-left-color:var(--warn)}.kpi.t-ok{border-left-color:var(--ok)}
+/* botões / campos */
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:10px;font-size:13.5px}.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--c);border-color:var(--c);color:#fff;font-weight:600}.btn.pri:hover{filter:brightness(1.08)}.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}.btn.ghost{background:none;border-color:transparent}.btn.danger.ghost{color:var(--bad)}.btn.sm{padding:4px 9px;font-size:13px}
+.ib{background:none;border:1px solid transparent;border-radius:8px;padding:3px 7px;line-height:1.2}.ib:hover{background:var(--soft);border-color:var(--line)}.ib.danger:hover{color:var(--bad)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 9px;max-width:100%}input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--c) 45%,transparent);outline-offset:0;border-color:var(--c)}
+input[type=checkbox]{accent-color:var(--c)}input.tiny{width:58px;padding:3px 6px}.inl{font-size:13px;color:var(--mut)}.fsel{padding:6px 8px;font-size:13.5px}.srch{min-width:180px}
+/* tabelas */
+.ctool{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.cnt{font-size:12.5px}
+.scrollx{overflow-x:auto}.tblw{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{position:sticky;top:0;text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);background:var(--soft);padding:9px 12px;white-space:nowrap}
+.tbl td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}.tbl tbody tr{cursor:pointer}.tbl tbody tr:hover{background:color-mix(in srgb,var(--c) 6%,transparent)}
+.tbl tr.done td:not(.act){color:var(--mut)}.tbl tr.done td:first-child{text-decoration:line-through}.tbl tr.inact{opacity:.5}.tbl td.act,.tbl th.act{white-space:nowrap;text-align:right;width:1%}
+.tbl td.dim{color:var(--mut)}small.late,.late{color:var(--bad)}.foot{padding:10px 14px;border-top:1px solid var(--line);font-size:13.5px;background:var(--soft)}.pos{color:var(--ok);font-weight:600}.neg{color:var(--bad);font-weight:600}
+.empty{padding:26px;text-align:center;color:var(--mut)}.empty.sm{padding:12px;text-align:left}.empty.ok{color:var(--ok)}
+.chip{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.chip.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok);border-color:transparent}.chip.info{background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);border-color:transparent}.chip.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn);border-color:transparent}.chip.mut{opacity:.65}
+.chip.p-Alta{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad);border-color:transparent}.chip.p-Baixa{opacity:.7}
+.achip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--c);font-weight:600}.achip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.mb{display:inline-block;width:70px;height:7px;border-radius:9px;background:var(--soft);vertical-align:middle;overflow:hidden}.mb i{display:block;height:100%;background:var(--c)}
+/* listas de itens */
+.irow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 6%,transparent);margin-bottom:6px;cursor:pointer}.irow:hover{background:color-mix(in srgb,var(--c) 12%,transparent)}
+.irow .im{flex:1;min-width:0}.irow .it{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.irow .is{font-size:12px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap}.irow .ir{text-align:right;font-size:12.5px;white-space:nowrap}.irow .dt{color:var(--mut)}.irow .dt.late{color:var(--bad);font-weight:600}
+.irow.done .it{text-decoration:line-through;color:var(--mut)}.irow.late{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent)}.irow .dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none;margin:0 3px}.irow .tcb{width:18px;height:18px;flex:none}
+.dh,.gh{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:12px 0 6px}.gh.late{color:var(--bad)}.gh.ok{color:var(--ok)}.dh:first-child,.gh:first-child{margin-top:0}
+.free,.free-row{font-size:13px;color:var(--mut);margin-top:10px}.free-row{display:flex;gap:12px;padding:6px 0;border-top:1px solid var(--line)}.free-row b{min-width:120px;color:var(--ink)}
+.conf{border:1px solid color-mix(in srgb,var(--bad) 35%,var(--line));border-radius:12px;padding:8px;margin-bottom:10px}.conf .cd{font-size:12.5px;font-weight:700;color:var(--bad);margin:0 2px 6px}.ov-row{padding:8px 4px;border-top:1px solid var(--line);cursor:pointer}
+/* calendário mensal */
+.mcal{display:grid;grid-template-columns:repeat(7,minmax(104px,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:740px}
+.mh{background:var(--soft);padding:6px;text-align:center;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.mc{min-height:104px;padding:4px;border-top:1px solid var(--line);border-left:1px solid var(--line);cursor:pointer;overflow:hidden}.mc:nth-child(7n+8){border-left:0}.mc:hover{background:var(--soft)}.mc.out{background:color-mix(in srgb,var(--soft) 55%,transparent);opacity:.65}
+.mc.sel{outline:2px solid var(--c);outline-offset:-2px}.mn{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;padding:0 3px 2px}.mc.today .mn span:first-child{background:var(--c);color:#fff;border-radius:99px;padding:0 7px}.cfl{color:var(--bad)}
+.mchip{font-size:11.5px;line-height:1.25;padding:2px 5px;border-radius:5px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:color-mix(in srgb,var(--c) 17%,transparent);border-left:3px solid var(--c);cursor:pointer}.mchip:hover{background:color-mix(in srgb,var(--c) 30%,transparent)}
+.mchip.done{text-decoration:line-through;opacity:.55}.mchip.late{border-left-color:var(--bad);color:var(--bad)}.more{font-size:11px;color:var(--mut);padding-left:4px}
+/* semana */
+.wk{display:grid;grid-template-columns:42px repeat(7,minmax(98px,1fr));min-width:780px;font-size:12.5px}
+.wh{padding:6px 4px;text-align:center;background:var(--soft);border-left:1px solid var(--line);color:var(--mut);cursor:default}.wh b{display:block;font-size:17px;color:var(--ink)}.wh.today b{color:var(--c)}.wh.corner{border-left:0}
+.wl{font-size:11px;color:var(--mut);padding:6px 4px;border-top:1px solid var(--line)}.wad{border-top:1px solid var(--line);border-left:1px solid var(--line);padding:3px;min-height:26px}
+.whrs span{display:block;font-size:11px;color:var(--mut);text-align:right;padding-right:6px;transform:translateY(-7px)}.whrs{border-top:1px solid var(--line)}
+.wcol{position:relative;border-top:1px solid var(--line);border-left:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 43px,var(--line) 43px,var(--line) 44px)}.wcol.today{background-color:color-mix(in srgb,var(--c) 5%,transparent)}
+.wev{position:absolute;padding:2px 5px;border-radius:6px;overflow:hidden;font-size:11.5px;line-height:1.25;background:color-mix(in srgb,var(--c) 22%,var(--card));border-left:3px solid var(--c);cursor:pointer;box-shadow:0 0 0 1px var(--card)}.wev.cf{outline:2px solid var(--bad);outline-offset:-2px;z-index:2}.wev.done{opacity:.55}.wev:hover{z-index:3;filter:brightness(.97)}
+.now{position:absolute;left:0;right:0;height:2px;background:var(--bad);z-index:4}.now:before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--bad)}
+/* metas */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}.meta{border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px;padding:11px 13px}.mt{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:8px}
+.mbar{position:relative;height:9px;border-radius:9px;background:var(--soft)}.mbar i{display:block;height:100%;border-radius:9px;background:var(--c)}.mbar u{position:absolute;top:-4px;width:2px;height:17px;background:var(--ink);opacity:.55;text-decoration:none}
+.mf{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--mut)}.mf input{width:84px;padding:4px 7px}
+/* gráficos */
+.chart{width:100%;height:auto;max-height:260px;display:block}.chart .gl{stroke:var(--line);stroke-width:1}.chart .ax{fill:var(--mut);font-size:10.5px}.ring{display:block}.ring .rt{fill:var(--ink);font-size:14px;font-weight:700}
+.hbs{display:flex;flex-direction:column;gap:7px}.hb{display:grid;grid-template-columns:minmax(80px,32%) 1fr auto;gap:10px;align-items:center;font-size:13px}.hb .l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb .tr{height:11px;border-radius:9px;background:var(--soft);overflow:hidden}.hb .tr i{display:block;height:100%;border-radius:9px}.hb .v{color:var(--mut);font-size:12.5px;white-space:nowrap}
+.stk{display:flex;height:12px;border-radius:9px;overflow:hidden;background:var(--soft)}.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-bottom:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.heat{display:grid;grid-template-columns:repeat(14,minmax(46px,1fr));gap:6px;overflow-x:auto}.hc{border-radius:10px;padding:6px 4px;text-align:center;background:var(--soft);min-width:46px}.hc small{display:block;color:var(--mut);font-size:11px}.hc b{font-size:15px}.hc.some{background:color-mix(in srgb,var(--ok) 18%,transparent)}.hc.high{background:color-mix(in srgb,var(--warn) 28%,transparent)}.hc.over{background:color-mix(in srgb,var(--bad) 30%,transparent)}
+.ins{margin:0;padding-left:18px;color:var(--ink)}.ins li{margin:4px 0}
+.yg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.ym{border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer}.ym:hover{background:var(--soft)}.ym.sel{outline:2px solid var(--c)}.yt{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;text-transform:capitalize}.yt small{color:var(--mut)}
+.ydg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.yd{aspect-ratio:1;border-radius:3px;background:var(--soft)}.yd.o{background:transparent}.yd.n1{background:color-mix(in srgb,var(--c) 28%,var(--soft))}.yd.n2{background:color-mix(in srgb,var(--c) 52%,var(--soft))}.yd.n3{background:color-mix(in srgb,var(--c) 76%,var(--soft))}.yd.n4{background:var(--c)}.yd.t{outline:2px solid var(--ink)}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(10,12,20,.5);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto;z-index:100}
+.dlg{background:var(--card);border-radius:16px;width:min(520px,100%);box-shadow:0 24px 70px rgba(0,0,0,.35);display:flex;flex-direction:column;max-height:92vh}.dlg.wide{width:min(760px,100%)}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font-size:16px}.dlg-b{padding:16px 18px;overflow:auto}.dlg-f{display:flex;gap:8px;align-items:center;padding:12px 18px;border-top:1px solid var(--line)}.x{background:none;border:0;font-size:16px;color:var(--mut)}
+.frm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}.fld{display:flex;flex-direction:column;gap:4px;min-width:0}.fld.full{grid-column:1/-1}.fld label{font-size:12.5px;color:var(--mut);font-weight:600}.fld input:not([type=checkbox]),.fld select,.fld textarea,.dlw,.dlw input{width:100%}.fld input[type=checkbox]{width:20px;height:20px}
+.wds{display:flex;gap:6px;flex-wrap:wrap}.wd{display:flex;align-items:center;gap:3px;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+@media(max-width:640px){.frm{grid-template-columns:1fr}.view{padding:14px 12px 60px}.top{padding:10px 12px}.tabs,.banners{padding-left:12px;padding-right:12px}}
+.rad{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:10px;margin-top:8px;cursor:pointer}.rad input{margin-top:4px}
+.picker .ph{margin:12px 0 6px;font-weight:700;color:var(--c)}.picker .ph:first-child{margin-top:0}.pg{display:flex;flex-wrap:wrap;gap:6px}.pbtn{background:color-mix(in srgb,var(--c) 10%,var(--card));border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));border-radius:10px;padding:7px 11px}.pbtn:hover{background:color-mix(in srgb,var(--c) 22%,var(--card))}
+.help p{margin:0 0 10px}#toasts{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;z-index:200;align-items:center}.toast{background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:13.5px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:opacity .3s}.toast.out{opacity:0}.toast.bad{background:var(--bad);color:#fff}
+.brief{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.acard{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:13px 15px;background:var(--card);display:flex;gap:14px;align-items:center}.acard .at{font-weight:700;color:var(--c)}.acard .as{font-size:12.5px;color:var(--mut);margin-top:2px}a.acard{color:var(--ink);text-decoration:none}a.acard:hover{background:var(--soft)}
+.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}.fchip{padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;opacity:.55}.fchip.on{opacity:1;background:color-mix(in srgb,var(--c) 16%,var(--card));border-color:var(--c);font-weight:600}.fl{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-right:-2px}
+.alerts{display:flex;flex-direction:column;gap:8px}.al{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer}.al:hover{background:var(--soft)}.al.bad{border-color:color-mix(in srgb,var(--bad) 45%,var(--line));background:color-mix(in srgb,var(--bad) 8%,var(--card))}.al.warn{border-color:color-mix(in srgb,var(--warn) 45%,var(--line));background:color-mix(in srgb,var(--warn) 9%,var(--card))}.al.ok{border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+@media print{.top,.tabs,.banners,.btn,.ib{display:none!important}body{background:#fff}.card{box-shadow:none}}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+/* ============ SIOA · núcleo compartilhado (idêntico nos 4 painéis) ============ */
+const S = {}; window.S = S;
+const KEY = 'SIOA_DB_v1', PREVK = 'SIOA_DB_prev', PREFK = 'SIOA_UI_v1';
+const AREAS = {
+  academico: { nome: 'Acadêmico', curto: 'Acadêmico', file: '1-painel-academico.html', ico: '🎓' },
+  atletica: { nome: 'Atlética', curto: 'Atlética', file: '2-painel-atletica.html', ico: '🏆' },
+  pessoal: { nome: 'Pessoal e profissional', curto: 'Pessoal', file: '3-painel-pessoal.html', ico: '⚡' },
+  geral: { nome: 'Geral', curto: 'Geral', ico: '🧭' }
+};
+S.AREAS = AREAS;
+const PRIO = ['Alta', 'Média', 'Baixa'];
+const DONE_DEF = ['Concluído', 'Concluída', 'Realizado', 'Realizada', 'Publicado', 'Pago', 'Recebido', 'Fechado', 'Feito', 'Entregue'];
+const INACT_DEF = ['Cancelado', 'Cancelada', 'Perdido', 'Adiado', 'Recusado', 'Não realizado'];
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const DSEM = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+
+/* ---------- utilidades de data ---------- */
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const addD = (s, n) => { const d = pd(s); d.setDate(d.getDate() + n); return ymd(d); };
+const today = () => ymd(new Date());
+const diffD = (a, b) => Math.round((pd(b) - pd(a)) / 864e5);
+const fmtD = s => s ? pd(s).toLocaleDateString('pt-BR') : '';
+const fmtDM = s => s ? pad(pd(s).getDate()) + '/' + pad(pd(s).getMonth() + 1) : '';
+const mon = s => { const d = pd(s); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return ymd(d); };
+const t2m = t => { if (!t) return null; const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const m2t = m => pad(Math.floor(m / 60)) + ':' + pad(m % 60);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const money = n => (Number(n) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const num = n => (Number(n) || 0).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+const rel = s => { const d = diffD(today(), s); return d === 0 ? 'hoje' : d === 1 ? 'amanhã' : d === -1 ? 'ontem' : d > 1 ? 'em ' + d + 'd' : 'há ' + (-d) + 'd'; };
+const mlabel = ym => { const [y, m] = ym.split('-').map(Number); return MESES[m - 1] + ' de ' + y; };
+const addM = (ym, n) => { const [y, m] = ym.split('-').map(Number); const d = new Date(y, m - 1 + n, 1); return d.getFullYear() + '-' + pad(d.getMonth() + 1); };
+S.u = { ymd, pd, addD, today, diffD, fmtD, fmtDM, mon, t2m, m2t, money, num, rel };
+
+/* ---------- armazenamento ---------- */
+let db = null, storageOK = true;
+const subs = [];
+const emptyDB = () => ({ meta: { v: 1, created: Date.now(), updated: 0, lastBackup: 0 }, cols: {} });
+function load() {
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch (e) { storageOK = false; }
+  if (raw) { try { db = JSON.parse(raw); } catch (e) { db = db || emptyDB(); } } else db = db || emptyDB();
+  db.cols = db.cols || {}; db.meta = Object.assign(emptyDB().meta, db.meta || {});
+}
+function persist() {
+  db.meta.updated = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(db)); storageOK = true; } catch (e) { storageOK = false; }
+}
+function emit() { subs.forEach(f => { try { f(); } catch (e) { console.error(e); } }); }
+function mutate(fn) { load(); fn(); persist(); emit(); }
+load();
+window.addEventListener('storage', e => { if (e.key === KEY) { load(); emit(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { const u = db.meta.updated; load(); if (db.meta.updated !== u) emit(); } });
+
+S.onChange = f => subs.push(f);
+S.meta = () => db.meta;
+S.ok = () => storageOK;
+S.list = c => db.cols[c] || [];
+S.get = (c, id) => S.list(c).find(r => r.id === id);
+S.add = (c, rec) => { rec = Object.assign({}, rec); rec.id = rec.id || uid(); rec._c = rec._u = Date.now(); mutate(() => { (db.cols[c] = db.cols[c] || []).push(rec); }); return rec.id; };
+S.addMany = pairs => mutate(() => { pairs.forEach(([c, rec]) => { rec = Object.assign({}, rec); rec.id = rec.id || uid(); rec._c = rec._u = Date.now(); (db.cols[c] = db.cols[c] || []).push(rec); }); });
+S.upd = (c, id, patch) => mutate(() => { const r = (db.cols[c] || []).find(x => x.id === id); if (r) { Object.assign(r, patch); r._u = Date.now(); } });
+S.del = (c, id) => mutate(() => { db.cols[c] = (db.cols[c] || []).filter(x => x.id !== id); });
+S.count = () => Object.values(db.cols).reduce((a, l) => a + l.length, 0);
+
+/* ---------- preferências de interface (não fazem parte do backup) ---------- */
+let ui = {};
+try { ui = JSON.parse(localStorage.getItem(PREFK) || '{}'); } catch (e) { ui = {}; }
+ui.coll = ui.coll || {};
+S.saveUI = () => { try { localStorage.setItem(PREFK, JSON.stringify(ui)); } catch (e) { } };
+S.ui = ui;
+
+/* ---------- esquemas ---------- */
+S.schemas = {}; S.all = [];
+function reg(sc) {
+  sc.status = sc.status || 'status';
+  const sf = sc.fields.find(f => f.k === sc.status);
+  sc._opts = sf ? sf.options.map(o => Array.isArray(o) ? o[0] : o) : [];
+  sc._done = sc.done || DONE_DEF;
+  sc._inact = sc.inact || INACT_DEF;
+  sc._dv = sc._done.find(x => sc._opts.includes(x)) || sc._done[0];
+  sc._uv = sc._opts.find(x => !sc._done.includes(x) && !sc._inact.includes(x)) || sc._opts[0];
+  S.schemas[sc.key] = sc; S.all.push(sc);
+}
+const titleOf = (sc, r) => typeof sc.title === 'function' ? sc.title(r) : (r[sc.title] || '(sem título)');
+S.titleOf = titleOf;
+S.byArea = a => S.all.filter(s => s.area === a);
+
+/* ---------- itens normalizados (calendário + prazos) ---------- */
+S.items = function (areas) {
+  const out = [];
+  for (const sc of S.all) {
+    const L = S.list(sc.key); if (!L.length) continue;
+    for (const r of L) {
+      const stv = r[sc.status];
+      const area = sc.area === 'geral' ? (r.area || 'geral') : sc.area;
+      if (areas && !areas.includes(area)) continue;
+      const base = { col: sc.key, id: r.id, area, title: titleOf(sc, r), status: stv || '', done: sc._done.includes(stv), inactive: sc._inact.includes(stv), prio: r.prioridade || 'Média', label: sc.singular, ico: sc.ico, r, sc };
+      const hasDues = !!(sc.dues && sc.dues.length);
+      if (sc.cal && r[sc.cal.date] && (!sc.cal.when || sc.cal.when(r))) {
+        const c = sc.cal, time = r[c.time] || '', end = r[c.end] || '', ed = (c.endDate && r[c.endDate]) || '';
+        let hours = 0;
+        if (time && end && t2m(end) > t2m(time)) hours = (t2m(end) - t2m(time)) / 60;
+        else if (r.horas) hours = +r.horas;
+        else if (!ed || ed === r[c.date]) hours = sc.dh || 0;
+        out.push({ ...base, kind: 'evento', task: !!sc.task && !hasDues, date: r[c.date], endDate: ed && ed > r[c.date] ? ed : '', time, end, hours, rep: (r.rep && r.rep !== 'Não repete') ? r.rep : '', repUntil: r.rep_ate || '', dias: r.dias || [], k: sc.key + ':' + r.id + ':e' });
+      }
+      if (hasDues) for (const [k, pref] of sc.dues) {
+        if (r[k]) out.push({ ...base, kind: 'prazo', task: !!sc.task, date: r[k], endDate: '', time: '', end: '', hours: (!sc.cal && r.horas) ? +r.horas : 0, rep: '', repUntil: '', dias: [], title: (pref ? pref + ': ' : '') + base.title, k: sc.key + ':' + r.id + ':' + k });
+      }
+    }
+  }
+  return out;
+};
+S.late = it => it.task && !it.done && !it.inactive && !it.rep && (it.endDate || it.date) < today();
+
+function nextDate(d, rep) {
+  if (rep === 'Diária') return addD(d, 1);
+  if (rep === 'Semanal') return addD(d, 7);
+  if (rep === 'Quinzenal') return addD(d, 14);
+  if (rep === 'Mensal') { const x = pd(d); x.setMonth(x.getMonth() + 1); return ymd(x); }
+  return addD(d, 99999);
+}
+/* ocorrências por dia entre from e to (expande repetições e eventos de vários dias) */
+S.between = function (from, to, items) {
+  items = items || S.items(); const out = [];
+  for (const it of items) {
+    if (it.kind === 'evento' && it.rep) {
+      const maxU = addD(it.date, 730), until = it.repUntil && it.repUntil < maxU ? it.repUntil : addD(it.date, 365);
+      const lim = until < to ? until : to;
+      if (it.rep === 'Semanal' && it.dias && it.dias.length) {
+        let d = it.date < from ? from : it.date, g = 0;
+        while (d <= lim && g++ < 800) { if (it.dias.includes(pd(d).getDay())) out.push({ ...it, day: d, date: d, rec: 1, done: (it.r.feitos || []).includes(d), k: it.k + '@' + d }); d = addD(d, 1); }
+      } else {
+        let d = it.date, g = 0;
+        while (d <= lim && g++ < 800) { if (d >= from) out.push({ ...it, day: d, date: d, rec: 1, done: (it.r.feitos || []).includes(d), k: it.k + '@' + d }); d = nextDate(d, it.rep); }
+      }
+    } else {
+      const e = it.endDate || it.date; if (e < from || it.date > to) continue;
+      let d = it.date < from ? from : it.date; const last = e > to ? to : e; let g = 0;
+      while (d <= last && g++ < 400) { out.push({ ...it, day: d, k: it.k + '@' + d }); d = addD(d, 1); }
+    }
+  }
+  return out;
+};
+S.pass = (it, f) => {
+  if (it.inactive) return false;
+  if (!f) return true;
+  if (f.areas && !f.areas.includes(it.area)) return false;
+  if (f.prio && it.prio !== f.prio) return false;
+  if (f.status === 'pend' && it.done) return false;
+  if (f.status === 'done' && !it.done) return false;
+  if (f.status === 'late' && !S.late(it)) return false;
+  return true;
+};
+S.occ = (from, to, f) => S.between(from, to, S.items(f && f.areas)).filter(o => S.pass(o, f));
+
+/* conflitos: eventos com horário que se sobrepõem no mesmo dia */
+S.conflicts = function (from, to, f) {
+  const occ = S.between(from, to).filter(o => o.kind === 'evento' && o.time && !o.inactive);
+  const by = {}; occ.forEach(o => (by[o.day] = by[o.day] || []).push(o));
+  const out = [];
+  for (const d in by) {
+    const L = by[d].map(o => ({ o, s: t2m(o.time), e: t2m(o.time) + Math.max(30, Math.round((o.hours || 1) * 60)) })).sort((a, b) => a.s - b.s);
+    for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
+      if (L[j].s >= L[i].e) break;
+      if (L[i].o.col === L[j].o.col && L[i].o.id === L[j].o.id) continue;
+      if (f && f.areas && !f.areas.includes(L[i].o.area) && !f.areas.includes(L[j].o.area)) continue;
+      out.push({ day: d, a: L[i].o, b: L[j].o, from: L[j].s, to: Math.min(L[i].e, L[j].e) });
+    }
+  }
+  return out.sort((x, y) => x.day.localeCompare(y.day) || x.from - y.from);
+};
+/* horas por dia (planejadas) */
+S.hoursByDay = function (from, to, f) {
+  const m = {}; S.occ(from, to, f).forEach(o => { if (o.hours) m[o.day] = (m[o.day] || 0) + o.hours; }); return m;
+};
+/* janelas livres (>= 60 min) entre 7h e 22h */
+S.free = function (day) {
+  const busy = S.between(day, day).filter(o => o.kind === 'evento' && o.time && !o.inactive).map(o => [t2m(o.time), t2m(o.time) + Math.max(30, Math.round((o.hours || 1) * 60))]).sort((a, b) => a[0] - b[0]);
+  const gaps = []; let cur = 7 * 60;
+  for (const [s, e] of busy) { if (s - cur >= 60) gaps.push([cur, s]); cur = Math.max(cur, e); }
+  if (22 * 60 - cur >= 60) gaps.push([cur, 22 * 60]);
+  return gaps;
+};
+S.metaPct = r => (+r.alvo > 0 ? Math.min(100, Math.round((+r.atual || 0) / +r.alvo * 100)) : 0);
+S.metasFor = (ym, areas) => {
+  const [y, m] = ym.split('-').map(Number);
+  return S.list('metas').filter(r => (!areas || areas.includes(r.area || 'geral')) && +r.ano === y && (r.periodo === 'Anual' ? !r.mes : +r.mes === m));
+};
+S.toggle = function (col, id) {
+  const sc = S.schemas[col], r = S.get(col, id); if (!r) return;
+  const done = sc._done.includes(r[sc.status]);
+  const dv = sc.dvFn ? sc.dvFn(r) : sc._dv;
+  S.upd(col, id, { [sc.status]: done ? sc._uv : dv });
+};
+
+S.toggleOcc = function (col, id, day) {
+  mutate(() => { const r = (db.cols[col] || []).find(x => x.id === id); if (!r) return; const a = r.feitos || []; r.feitos = a.includes(day) ? a.filter(x => x !== day) : a.concat(day); r._u = Date.now(); });
+};
+
+/* ============ SIOA · componentes de interface ============ */
+function h(tag, p, ...kids) {
+  const e = document.createElement(tag);
+  if (p) for (const n in p) {
+    const v = p[n]; if (v === undefined || v === null || v === false) continue;
+    if (n === 'class') e.className = v;
+    else if (n === 'html') e.innerHTML = v;
+    else if (n === 'style') e.style.cssText = v;
+    else if (n.slice(0, 2) === 'on') e.addEventListener(n.slice(2), v);
+    else if (n === 'value' || n === 'checked' || n === 'disabled' || n === 'selected') e[n] = v;
+    else e.setAttribute(n, v === true ? '' : v);
+  }
+  addKids(e, kids); return e;
+}
+function addKids(e, k) { for (const c of k) { if (c == null || c === false) continue; if (Array.isArray(c)) addKids(e, c); else e.append(c.nodeType ? c : document.createTextNode(c)); } }
+S.h = h;
+const setHTML = (e, html) => { e.innerHTML = html; return e; };
+
+/* ---------- toast / modal / confirm ---------- */
+S.toast = (msg, kind) => {
+  let box = document.getElementById('toasts'); if (!box) { box = h('div', { id: 'toasts' }); document.body.append(box); }
+  const t = h('div', { class: 'toast ' + (kind || '') }, msg); box.append(t);
+  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 300); }, 2600);
+};
+let modalOpen = 0, pendingRender = false;
+S.modal = function (title, body, o) {
+  o = o || {};
+  const ov = h('div', { class: 'ov' });
+  const box = h('div', { class: 'dlg' + (o.wide ? ' wide' : ''), role: 'dialog', 'aria-label': title },
+    h('div', { class: 'dlg-h' }, h('b', null, title), h('button', { class: 'x', type: 'button', 'aria-label': 'Fechar', onclick: close }, '✕')),
+    h('div', { class: 'dlg-b' }, body), o.foot ? h('div', { class: 'dlg-f' }, o.foot) : null);
+  ov.append(box); document.body.append(ov); modalOpen++;
+  ov.addEventListener('mousedown', e => { if (e.target === ov) close(); });
+  const key = e => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', key);
+  function close() { if (!ov.isConnected) return; ov.remove(); document.removeEventListener('keydown', key); modalOpen--; if (!modalOpen && pendingRender) { pendingRender = false; S.rerender(); } }
+  return { close, el: box };
+};
+S.confirm = (msg, okLabel) => new Promise(res => {
+  let done = false; const fin = v => { if (!done) { done = true; m.close(); res(v); } };
+  const m = S.modal('Confirmar', h('p', null, msg), { foot: [h('button', { class: 'btn', type: 'button', onclick: () => fin(false) }, 'Cancelar'), h('button', { class: 'btn danger', type: 'button', onclick: () => fin(true) }, okLabel || 'Excluir')] });
+  m.el.parentNode.addEventListener('mousedown', e => { if (e.target === m.el.parentNode) fin(false); });
+});
+S.rerender = () => { };
+S.queueRender = () => { if (modalOpen) pendingRender = true; else S.rerender(); };
+
+/* ---------- formulário genérico a partir do esquema ---------- */
+const optPair = o => Array.isArray(o) ? o : [o, o];
+function defVal(f) { const d = f.def; if (d === '@today') return today(); if (d === '@year') return new Date().getFullYear(); if (d === '@month') return String(new Date().getMonth() + 1); return d; }
+S.dateDefaults = (sc, date) => { const k = (sc.cal && sc.cal.date) || (sc.dues && sc.dues[0] && sc.dues[0][0]) || (sc.fields.find(f => f.t === 'date') || {}).k; return k ? { [k]: date } : {}; };
+function mkInput(f, v) {
+  const id = 'f_' + f.k; let el, get;
+  switch (f.t) {
+    case 'longtext': el = h('textarea', { id, rows: 3, value: v == null ? '' : v }); get = () => el.value.trim(); break;
+    case 'date': case 'time': el = h('input', { id, type: f.t, value: v == null ? '' : v }); get = () => el.value; break;
+    case 'number': case 'money': case 'pct':
+      el = h('input', { id, type: 'number', inputmode: 'decimal', step: f.t === 'money' ? '0.01' : 'any', min: f.t === 'pct' ? 0 : null, max: f.t === 'pct' ? 100 : null, value: v == null ? '' : v });
+      get = () => el.value === '' ? '' : Number(el.value); break;
+    case 'select': {
+      el = h('select', { id }); if (!f.req) el.append(h('option', { value: '' }, '—'));
+      f.options.forEach(o => { const [a, b] = optPair(o); el.append(h('option', { value: a }, b)); });
+      el.value = v == null ? '' : String(v); if (el.value !== String(v == null ? '' : v) && f.req) el.selectedIndex = 0; get = () => el.value; break;
+    }
+    case 'ref': {
+      const list = f.sug || S.list(f.ref).map(r => r[f.rf]).filter(Boolean);
+      const dl = h('datalist', { id: 'dl_' + f.k }, [...new Set(list)].map(x => h('option', { value: x })));
+      const inp = h('input', { id, type: 'text', list: 'dl_' + f.k, autocomplete: 'off', value: v == null ? '' : v });
+      el = h('span', { class: 'dlw' }, inp, dl); get = () => inp.value.trim(); break;
+    }
+    case 'check': el = h('input', { id, type: 'checkbox', checked: !!v }); get = () => el.checked; break;
+    case 'weekdays': {
+      const cur = Array.isArray(v) ? v : [];
+      const bs = DSEM.map((n, i) => h('label', { class: 'wd' }, h('input', { type: 'checkbox', checked: cur.includes(i), 'data-d': i }), n));
+      el = h('div', { class: 'wds' }, bs); get = () => [...el.querySelectorAll('input:checked')].map(x => +x.dataset.d); break;
+    }
+    default: el = h('input', { id, type: f.t === 'url' ? 'url' : 'text', value: v == null ? '' : v }); get = () => el.value.trim();
+  }
+  return { el, get };
+}
+S.edit = function (col, id, defaults) {
+  const sc = S.schemas[col], rec = id ? S.get(col, id) : null; if (id && !rec) return;
+  const vals = {}; sc.fields.forEach(f => { vals[f.k] = defVal(f); }); Object.assign(vals, defaults || {}, rec || {});
+  const G = {}, W = {}; const form = h('form', { class: 'frm', novalidate: 'novalidate' });
+  sc.fields.forEach(f => {
+    if (f.t === 'hidden') return;
+    const { el, get } = mkInput(f, vals[f.k]); G[f.k] = get;
+    const w = h('div', { class: 'fld' + (f.t === 'longtext' || f.t === 'weekdays' ? ' full' : '') }, h('label', { for: 'f_' + f.k }, f.l + (f.req ? ' *' : '')), el);
+    W[f.k] = w; form.append(w);
+  });
+  if (W.rep && W.dias) {
+    const sel = W.rep.querySelector('select'); const upd = () => { W.dias.style.display = sel.value === 'Semanal' ? '' : 'none'; W.rep_ate.style.display = sel.value && sel.value !== 'Não repete' ? '' : 'none'; };
+    sel.addEventListener('change', upd); upd();
+  }
+  function save() {
+    const out = {}; let bad = null;
+    sc.fields.forEach(f => { if (f.t === 'hidden') return; const v = G[f.k](); out[f.k] = v; if (f.req && (v === '' || v == null) && !bad) bad = f; });
+    if (bad) { S.toast('Preencha o campo “' + bad.l + '”.', 'bad'); const i = form.querySelector('#f_' + bad.k); if (i) i.focus(); return; }
+    if (rec) S.upd(col, id, out); else S.add(col, out);
+    m.close(); S.toast(rec ? 'Alterações salvas.' : sc.singular + ' adicionado(a).');
+  }
+  form.addEventListener('submit', e => { e.preventDefault(); save(); });
+  const foot = [];
+  if (rec) foot.push(h('button', { class: 'btn danger ghost', type: 'button', onclick: async () => { if (await S.confirm('Excluir “' + titleOf(sc, rec) + '”? Só dá para recuperar importando um backup.')) { S.del(col, id); m.close(); S.toast('Excluído.'); } } }, 'Excluir'));
+  foot.push(h('span', { class: 'sp' }), h('button', { class: 'btn', type: 'button', onclick: () => m.close() }, 'Cancelar'), h('button', { class: 'btn pri', type: 'button', onclick: save }, 'Salvar'));
+  const m = S.modal((rec ? 'Editar ' : 'Novo(a) ') + sc.singular.toLowerCase(), form, { foot, wide: true });
+  const first = form.querySelector('input:not([type=checkbox]),select,textarea'); if (first) setTimeout(() => first.focus(), 30);
+};
+/* escolher o tipo de registro a criar (usado no painel central e nos calendários) */
+S.addPicker = function (defaultsDate, areas) {
+  const body = h('div', { class: 'picker' });
+  ['academico', 'atletica', 'pessoal', 'geral'].forEach(a => {
+    if (areas && !areas.includes(a)) return;
+    const list = S.byArea(a); if (!list.length) return;
+    body.append(h('div', { class: 'ph ar-' + a }, AREAS[a].ico + ' ' + AREAS[a].nome),
+      h('div', { class: 'pg' }, list.map(sc => h('button', { class: 'pbtn ar-' + a, type: 'button', onclick: () => { m.close(); S.edit(sc.key, null, defaultsDate ? S.dateDefaults(sc, defaultsDate) : {}); } }, sc.ico + ' ' + sc.singular))));
+  });
+  const m = S.modal('O que você quer cadastrar?' + (defaultsDate ? ' · ' + fmtD(defaultsDate) : ''), body);
+};
+
+/* ---------- chips e células ---------- */
+const areaChip = a => '<span class="achip ar-' + a + '"><i></i>' + esc((AREAS[a] || AREAS.geral).curto) + '</span>';
+S.areaChip = areaChip;
+function stCls(sc, v) {
+  if (!v) return '';
+  if (sc._done.includes(v)) return 'ok'; if (sc._inact.includes(v)) return 'mut';
+  if (/andamento|Estudando|produção|Negociação|Proposta|Confirmado|Inscrit|Submetido|Aceito|Agendad|Roteiro|Gravado|Editado|Contato|Ativo|Em execução|Fechada/.test(v)) return 'info';
+  if (/Bloqueado|Não iniciado|Previsto|Aguardando|Vago/.test(v)) return 'warn';
+  return '';
+}
+const chipS = (sc, v) => v ? '<span class="chip ' + stCls(sc, v) + '">' + esc(v) + '</span>' : '';
+const chipP = v => v ? '<span class="chip p-' + esc(v) + '">' + esc(v) + '</span>' : '';
+S.chipS = chipS; S.chipP = chipP;
+function labelOf(f, v) { if (f.t === 'select') { const o = f.options.map(optPair).find(x => String(x[0]) === String(v)); return o ? o[1] : v; } return v; }
+function cellNode(sc, c, r) {
+  const td = h('td');
+  if (typeof c === 'object') { const v = c.fn(r); if (c.html || /^<span /.test(String(v))) td.innerHTML = v; else td.textContent = v == null ? '' : v; return td; }
+  const f = sc.fields.find(x => x.k === c); const v = r[c];
+  if (!f || v === '' || v == null) { td.textContent = f && f.t === 'check' ? '' : '—'; td.className = 'dim'; return td; }
+  switch (f.t) {
+    case 'date': {
+      const isDue = sc.dues && sc.dues.some(d => d[0] === c); const isCal = sc.cal && sc.cal.date === c;
+      const done = sc._done.includes(r[sc.status]) || sc._inact.includes(r[sc.status]);
+      const late = (isDue || (isCal && sc.task)) && !done && v < today();
+      td.innerHTML = fmtD(v) + ' <small class="' + (late ? 'late' : 'dim') + '">' + rel(v) + '</small>'; break;
+    }
+    case 'time': td.textContent = v; break;
+    case 'money': td.textContent = money(v); break;
+    case 'pct': td.innerHTML = bar(v); break;
+    case 'check': td.textContent = v ? '✓' : ''; break;
+    case 'select':
+      if (c === sc.status) td.innerHTML = chipS(sc, v);
+      else if (c === 'prioridade') td.innerHTML = chipP(v);
+      else if (c === 'area') td.innerHTML = areaChip(v);
+      else td.textContent = labelOf(f, v);
+      break;
+    case 'longtext': td.textContent = String(v).length > 70 ? String(v).slice(0, 70) + '…' : v; td.title = v; break;
+    case 'url': td.innerHTML = '<a href="' + esc(v) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">abrir ↗</a>'; break;
+    case 'number': td.textContent = num(v); break;
+    default: td.textContent = v;
+  }
+  return td;
+}
+function sortRows(sc, rows) {
+  const dk = sc.sort || (sc.cal && sc.cal.date) || (sc.dues && sc.dues[0] && sc.dues[0][0]); const T = today();
+  if (!dk) return rows.slice().sort((a, b) => String(titleOf(sc, a)).localeCompare(String(titleOf(sc, b)), 'pt-BR'));
+  if (sc.log) return rows.slice().sort((a, b) => (b[dk] || '').localeCompare(a[dk] || ''));
+  const g = r => { const st = r[sc.status]; if (sc._done.includes(st) || sc._inact.includes(st)) return 2; const d = r[dk]; if (!d) return 1; if (d < T) return sc.task ? 0 : 2; return 1; };
+  return rows.slice().sort((a, b) => { const ga = g(a), gb = g(b); if (ga !== gb) return ga - gb; const x = a[dk] || '9999', y = b[dk] || '9999'; return ga === 2 ? y.localeCompare(x) : x.localeCompare(y); });
+}
+
+/* ---------- visão de coleção (tabela com busca, filtro, CRUD) ---------- */
+S.collection = function (key, o) {
+  o = o || {}; const sc = S.schemas[key]; const st = ui.coll[key] || (ui.coll[key] = { q: '', st: '' });
+  const root = h('div', { class: 'coll' }); const tb = h('div', { class: 'tblw' }); const cnt = h('span', { class: 'dim cnt' });
+  const q = h('input', { type: 'search', placeholder: 'Buscar…', value: st.q, class: 'srch', oninput: e => { st.q = e.target.value; S.saveUI(); draw(); } });
+  const sel = sc._opts.length ? h('select', { class: 'fsel', onchange: e => { st.st = e.target.value; S.saveUI(); draw(); } },
+    h('option', { value: '' }, 'Todos os status'), h('option', { value: '__pend' }, 'Pendentes'), h('option', { value: '__done' }, 'Concluídos'), sc._opts.map(x => h('option', { value: x }, x))) : null;
+  if (sel) sel.value = st.st;
+  root.append(h('div', { class: 'ctool' }, q, sel, cnt, h('span', { class: 'sp' }), h('button', { class: 'btn pri', onclick: () => S.edit(key, null, o.defaults) }, '＋ ' + sc.singular)), tb);
+  function draw() {
+    let rows = S.list(key).filter(o.filter || (() => true)); const total = rows.length;
+    const needle = st.q.trim().toLowerCase();
+    if (needle) rows = rows.filter(r => JSON.stringify(r).toLowerCase().includes(needle));
+    if (st.st) rows = rows.filter(r => { const v = r[sc.status]; const d = sc._done.includes(v), i = sc._inact.includes(v); return st.st === '__pend' ? !d && !i : st.st === '__done' ? d : v === st.st; });
+    rows = sortRows(sc, rows); cnt.textContent = rows.length + (rows.length !== total ? ' de ' + total : '') + ' registro(s)';
+    tb.replaceChildren();
+    if (!rows.length) { tb.append(h('div', { class: 'empty' }, total ? 'Nada encontrado com esses filtros.' : 'Nenhum registro ainda. Use “＋ ' + sc.singular + '” para começar.')); return; }
+    const hd = h('tr'); sc.cols.forEach(c => hd.append(h('th', null, typeof c === 'object' ? c.l : sc.fields.find(x => x.k === c).l))); hd.append(h('th', { class: 'act' }, ''));
+    const body = h('tbody');
+    rows.forEach(r => {
+      const done = sc._done.includes(r[sc.status]), inact = sc._inact.includes(r[sc.status]);
+      const tr = h('tr', { class: (done ? 'done ' : '') + (inact ? 'inact' : ''), onclick: () => S.edit(key, r.id) });
+      sc.cols.forEach(c => tr.append(cellNode(sc, c, r)));
+      const act = h('td', { class: 'act', onclick: e => e.stopPropagation() });
+      if (sc.task || sc._opts.length && sc._done.length && sc.status !== 'none') {
+        if (sc.task) act.append(h('button', { class: 'ib', title: done ? 'Reabrir' : 'Marcar como concluído', onclick: () => S.toggle(key, r.id) }, done ? '↺' : '✓'));
+      }
+      (sc.actions || []).forEach(a => act.append(h('button', { class: 'ib wide', title: a.l, onclick: () => a.fn(r) }, a.l.slice(0, 2))));
+      act.append(h('button', { class: 'ib', title: 'Editar', onclick: () => S.edit(key, r.id) }, '✎'),
+        h('button', { class: 'ib danger', title: 'Excluir', onclick: async () => { if (await S.confirm('Excluir “' + titleOf(sc, r) + '”?')) { S.del(key, r.id); S.toast('Excluído.'); } } }, '🗑'));
+      tr.append(act); body.append(tr);
+    });
+    tb.append(h('div', { class: 'scrollx' }, h('table', { class: 'tbl' }, h('thead', null, hd), body)));
+    if (sc.foot) tb.append(h('div', { class: 'foot' }, sc.foot(rows)));
+  }
+  draw(); return root;
+};
+
+/* ---------- gráficos simples (SVG/HTML) ---------- */
+S.ring = (pct, c, size, label) => {
+  size = size || 68; c = c || 'var(--c)'; const r = size / 2 - 6, C = 2 * Math.PI * r, p = Math.max(0, Math.min(100, pct || 0));
+  return '<svg class="ring" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '"><circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" style="stroke:var(--soft)" stroke-width="7"/><circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" style="stroke:' + c + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + (C * p / 100) + ' ' + C + '" transform="rotate(-90 ' + size / 2 + ' ' + size / 2 + ')"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" class="rt">' + (label == null ? Math.round(p) + '%' : label) + '</text></svg>';
+};
+S.hbars = (rows, o) => {
+  o = o || {}; const mx = o.max || Math.max(1, ...rows.map(r => r.v));
+  if (!rows.length) return '<div class="empty sm">Sem dados ainda.</div>';
+  return '<div class="hbs">' + rows.map(r => '<div class="hb"><span class="l" title="' + esc(r.l) + '">' + esc(r.l) + '</span><div class="tr"><i style="width:' + Math.max(2, Math.min(100, r.v / mx * 100)) + '%;background:' + (r.c || 'var(--c)') + '"></i></div><span class="v">' + (r.txt != null ? r.txt : num(r.v)) + '</span></div>').join('') + '</div>';
+};
+S.stack = (segs, total) => {
+  total = total || segs.reduce((a, s) => a + s.v, 0) || 1;
+  return '<div class="stk">' + segs.filter(s => s.v > 0).map(s => '<i style="width:' + s.v / total * 100 + '%;background:' + s.c + '" title="' + esc(s.l) + ': ' + s.v + '"></i>').join('') + '</div>';
+};
+S.legend = items => '<div class="lg">' + items.map(i => '<span><i style="background:' + i.c + '"></i>' + esc(i.l) + '</span>').join('') + '</div>';
+function niceMax(v) { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; }
+S.colchart = o => { // {labels, series:[{name,color,values}], stacked, fmt, h}
+  const n = o.labels.length, H = o.h || 180, step = Math.max(34, Math.min(70, 560 / n)), W = Math.max(300, n * step + 44), L = 40, B = 24, T = 8;
+  const tot = i => o.series.reduce((a, s) => a + (s.values[i] || 0), 0);
+  const mx = niceMax(o.stacked ? Math.max(...o.labels.map((_, i) => tot(i))) : Math.max(...o.series.flatMap(s => s.values), 0));
+  const ph = H - B - T, fmt = o.fmt || (v => num(v));
+  let g = '';
+  for (let i = 0; i <= 4; i++) { const y = T + ph - ph * i / 4; g += '<line x1="' + L + '" x2="' + (W - 4) + '" y1="' + y + '" y2="' + y + '" class="gl"/><text x="' + (L - 6) + '" y="' + (y + 3) + '" text-anchor="end" class="ax">' + fmt(mx * i / 4) + '</text>'; }
+  o.labels.forEach((lb, i) => {
+    const x0 = L + i * ((W - L - 4) / n), bw = ((W - L - 4) / n) * .64, off = ((W - L - 4) / n - bw) / 2; let acc = 0;
+    o.series.forEach((s, j) => {
+      const v = s.values[i] || 0, hh = ph * v / mx;
+      if (o.stacked) { g += '<rect x="' + (x0 + off) + '" y="' + (T + ph - acc - hh) + '" width="' + bw + '" height="' + hh + '" rx="3" style="fill:' + s.color + '"><title>' + esc(s.name) + ': ' + fmt(v) + '</title></rect>'; acc += hh; }
+      else { const w = bw / o.series.length; g += '<rect x="' + (x0 + off + j * w) + '" y="' + (T + ph - hh) + '" width="' + (w - 2) + '" height="' + hh + '" rx="3" style="fill:' + s.color + '"><title>' + esc(s.name) + ': ' + fmt(v) + '</title></rect>'; }
+    });
+    g += '<text x="' + (x0 + (W - L - 4) / n / 2) + '" y="' + (H - 7) + '" text-anchor="middle" class="ax">' + esc(lb) + '</text>';
+  });
+  return '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="img">' + g + '</svg>';
+};
+S.linechart = o => { // {labels, values, color, fmt}
+  const n = o.values.length; if (n < 2) return '<div class="empty sm">Registre ao menos 2 medições para ver a evolução.</div>';
+  const W = 520, H = 170, L = 44, B = 22, T = 10, mn = Math.min(...o.values), mx = Math.max(...o.values), pad2 = (mx - mn) * .15 || 1, lo = mn - pad2, hi = mx + pad2, fmt = o.fmt || (v => num(v));
+  const X = i => L + (W - L - 8) * i / (n - 1), Y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  let g = ''; for (let i = 0; i <= 3; i++) { const v = lo + (hi - lo) * i / 3, y = Y(v); g += '<line x1="' + L + '" x2="' + (W - 8) + '" y1="' + y + '" y2="' + y + '" class="gl"/><text x="' + (L - 6) + '" y="' + (y + 3) + '" text-anchor="end" class="ax">' + fmt(v) + '</text>'; }
+  g += '<polyline fill="none" stroke-width="2.5" stroke-linejoin="round" style="stroke:' + (o.color || 'var(--c)') + '" points="' + o.values.map((v, i) => X(i) + ',' + Y(v)).join(' ') + '"/>';
+  o.values.forEach((v, i) => { g += '<circle cx="' + X(i) + '" cy="' + Y(v) + '" r="3.5" style="fill:' + (o.color || 'var(--c)') + '"><title>' + esc(o.labels[i]) + ': ' + fmt(v) + '</title></circle>'; });
+  [0, Math.floor((n - 1) / 2), n - 1].forEach(i => { g += '<text x="' + X(i) + '" y="' + (H - 6) + '" text-anchor="' + (i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle') + '" class="ax">' + esc(o.labels[i]) + '</text>'; });
+  return '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img">' + g + '</svg>';
+};
+S.kpi = (label, value, sub, o) => { o = o || {}; return h('div', { class: 'kpi' + (o.tone ? ' t-' + o.tone : '') + (o.onclick ? ' clk' : ''), onclick: o.onclick, style: o.c ? '--c:' + o.c : null }, h('div', { class: 'kl' }, label), h('div', { class: 'kv' }, value), sub ? h('div', { class: 'ks' }, sub) : null); };
+S.card = (title, body, o) => { o = o || {}; const c = h('section', { class: 'card ' + (o.cls || '') }, title ? h('div', { class: 'ch' }, h('h3', null, title), o.right || null) : null); if (typeof body === 'string') c.append(setHTML(h('div', { class: 'cb' }), body)); else if (body) c.append(h('div', { class: 'cb' }, body)); return c; };
+const col = a => 'var(--' + ({ academico: 'ac', atletica: 'at', pessoal: 'pe', geral: 'ge' }[a] || 'ge') + ')';
+S.col = col;
+
+/* ---------- backup / importação ---------- */
+S.exportBackup = function () {
+  load();
+  const blob = new Blob([JSON.stringify({ app: 'SIOA', version: 1, exportedAt: new Date().toISOString(), db }, null, 1)], { type: 'application/json' });
+  const a = h('a', { href: URL.createObjectURL(blob), download: 'SIOA-backup-' + today() + '.json' }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  mutate(() => { db.meta.lastBackup = Date.now(); }); S.toast('Backup baixado. Guarde o arquivo em um lugar seguro (Drive, e‑mail…).');
+};
+S.hasUndo = () => { try { return !!localStorage.getItem(PREVK); } catch (e) { return false; } };
+S.undoImport = function () {
+  try { const p = localStorage.getItem(PREVK); if (!p) return; mutate(() => { db.cols = JSON.parse(p).cols || {}; }); localStorage.removeItem(PREVK); S.toast('Importação desfeita.'); } catch (e) { S.toast('Não foi possível desfazer.', 'bad'); }
+};
+function applyImport(inc, mode) {
+  try { localStorage.setItem(PREVK, JSON.stringify(db)); } catch (e) { }
+  mutate(() => {
+    if (mode === 'replace') db.cols = inc.cols;
+    else for (const c in inc.cols) {
+      const cur = db.cols[c] = db.cols[c] || []; const ix = new Map(cur.map((r, i) => [r.id, i]));
+      inc.cols[c].forEach(r => { if (!ix.has(r.id)) cur.push(r); else if ((r._u || 0) > (cur[ix.get(r.id)]._u || 0)) cur[ix.get(r.id)] = r; });
+    }
+  });
+}
+S.importFlow = function () {
+  const inp = h('input', { type: 'file', accept: '.json,application/json', style: 'display:none' }); document.body.append(inp);
+  inp.addEventListener('change', async () => {
+    const f = inp.files[0]; inp.remove(); if (!f) return;
+    let obj; try { obj = JSON.parse(await f.text()); } catch (e) { S.toast('Arquivo inválido (não é um JSON).', 'bad'); return; }
+    const inc = obj && obj.db && obj.db.cols ? obj.db : (obj && obj.cols ? obj : null);
+    if (!inc || (obj.app && obj.app !== 'SIOA')) { S.toast('Esse arquivo não parece um backup do Sistema Integrado.', 'bad'); return; }
+    const n = Object.values(inc.cols).reduce((a, l) => a + (Array.isArray(l) ? l.length : 0), 0);
+    let mode = 'merge';
+    const body = h('div', null, h('p', null, 'O arquivo tem ', h('b', null, n + ' registros'), obj.exportedAt ? ' (gerado em ' + new Date(obj.exportedAt).toLocaleString('pt-BR') + ')' : '', '. Neste navegador há ', h('b', null, S.count() + ' registros'), '.'),
+      h('label', { class: 'rad' }, h('input', { type: 'radio', name: 'md', checked: true, onchange: () => mode = 'merge' }), h('span', null, h('b', null, 'Mesclar'), ' — mantém o que já existe e, quando o mesmo registro existe nos dois lados, fica com o mais recente. Não apaga nada.')),
+      h('label', { class: 'rad' }, h('input', { type: 'radio', name: 'md', onchange: () => mode = 'replace' }), h('span', null, h('b', null, 'Substituir tudo'), ' — deixa este navegador idêntico ao arquivo. (Dá para desfazer logo depois.)')));
+    const m = S.modal('Importar backup', body, { foot: [h('button', { class: 'btn', onclick: () => m.close() }, 'Cancelar'), h('button', { class: 'btn pri', onclick: () => { applyImport(inc, mode); m.close(); S.toast('Backup importado.'); } }, 'Importar')] });
+  });
+  inp.click();
+};
+S.syncHelp = function () {
+  S.modal('Como os 4 painéis se sincronizam', h('div', { class: 'help', html:
+    '<p><b>Base única.</b> Os quatro arquivos usam o mesmo “banco” guardado no navegador (localStorage). Tudo que você cadastra em um painel aparece imediatamente nos outros — o carimbo “Última alteração” no topo é o mesmo em todos quando estão sincronizados.</p>' +
+    '<p><b>Para funcionar:</b> abra os quatro arquivos <u>no mesmo navegador</u> (recomendado: Chrome ou Edge) e mantenha-os na mesma pasta. Em Chrome/Edge o armazenamento é compartilhado entre arquivos locais. <b>No Firefox e no Safari cada arquivo pode ter um armazenamento próprio</b> — nesse caso use o plano B abaixo ou publique os arquivos em um endereço web (ex.: GitHub Pages, Netlify Drop), onde o compartilhamento é garantido.</p>' +
+    '<p><b>Plano B / outro aparelho:</b> use <i>Backup → Exportar</i> em um painel e <i>Importar → Mesclar</i> no outro. O arquivo de backup é o mesmo para os quatro painéis e leva todos os dados.</p>' +
+    '<p><b>Limites a conhecer:</b> (1) os dados ficam só neste navegador — limpar “dados de sites” apaga tudo, então exporte um backup semanalmente (o sistema avisa); (2) o celular e o computador não se sincronizam sozinhos; (3) a mesclagem não propaga exclusões — para espelhar exatamente um aparelho no outro use “Substituir tudo”; (4) em janela anônima os dados não são mantidos.</p>' }));
+};
+
+/* ---------- casca (cabeçalho, abas, backup) ---------- */
+S.shell = function (cfg) {
+  const root = document.getElementById('app'); document.title = cfg.title + ' · Sistema Integrado';
+  const links = [['central', 'Central', '4-painel-central.html', '🧭'], ['academico', 'Acadêmico', AREAS.academico.file, '🎓'], ['atletica', 'Atlética', AREAS.atletica.file, '🏆'], ['pessoal', 'Pessoal', AREAS.pessoal.file, '⚡']];
+  const stamp = h('span', { class: 'stamp', title: 'Mesmo carimbo nos 4 painéis = sincronizados' });
+  const menu = h('details', { class: 'menu' }, h('summary', { class: 'btn' }, '💾 Backup'),
+    h('div', { class: 'mi' },
+      ...[['⬇ Exportar backup (.json)', S.exportBackup], ['⬆ Importar backup…', S.importFlow], ['✨ Carregar dados de exemplo', () => S.demo && S.demo()], ['🧹 Remover dados de exemplo', () => S.clearDemo && S.clearDemo()], ['ℹ Como funciona a sincronização', S.syncHelp]]
+        .map(([l, f]) => h('button', { onclick: () => { menu.open = false; f(); } }, l))));
+  const header = h('header', { class: 'top ar-' + (cfg.area === 'central' ? 'geral' : cfg.area) },
+    h('div', { class: 'brand' }, h('b', null, cfg.title), cfg.sub ? h('small', null, cfg.sub) : null),
+    h('nav', { class: 'pnav' }, links.map(([k, l, f, i]) => h('a', { href: f, class: k === cfg.area ? 'on' : '' }, i + ' ' + l))),
+    h('div', { class: 'tools' }, stamp, menu));
+  const ban = h('div', { class: 'banners' }), tabsBar = h('nav', { class: 'tabs', role: 'tablist' }), view = h('main', { class: 'view' });
+  root.append(header, ban, tabsBar, view);
+  let lastTab = null;
+  const curTab = () => { const id = decodeURIComponent(location.hash.slice(1)); return cfg.tabs.find(t => t.id === id && !t.sep) || cfg.tabs.find(t => !t.sep); };
+  function banners() {
+    ban.replaceChildren();
+    if (!S.ok()) ban.append(h('div', { class: 'bn bad' }, '⚠ O navegador bloqueou o armazenamento local: os dados só existem enquanto esta aba estiver aberta e NÃO sincronizam entre painéis. Abra o arquivo em Chrome/Edge (fora de janela anônima) e exporte backups com frequência.'));
+    const m = S.meta();
+    if (S.count() === 0) ban.append(h('div', { class: 'bn info' }, '👋 O sistema está vazio. Cadastre seus primeiros itens nas abas abaixo ou ', h('button', { class: 'lnk', onclick: () => S.demo() }, 'carregue dados de exemplo'), ' para conhecer o funcionamento (dá para removê-los depois).'));
+    else if (Date.now() - (m.lastBackup || 0) > 7 * 864e5) ban.append(h('div', { class: 'bn warn' }, '💾 ' + (m.lastBackup ? 'Seu último backup foi há ' + Math.floor((Date.now() - m.lastBackup) / 864e5) + ' dias.' : 'Você ainda não fez backup.') + ' Exporte um agora para não perder dados. ', h('button', { class: 'lnk', onclick: S.exportBackup }, 'Exportar backup')));
+    if (S.hasUndo()) ban.append(h('div', { class: 'bn info' }, 'Importação concluída. ', h('button', { class: 'lnk', onclick: S.undoImport }, 'Desfazer'), ' · ', h('button', { class: 'lnk', onclick: () => { try { localStorage.removeItem(PREVK); } catch (e) { } S.rerender(); } }, 'Manter')));
+  }
+  function draw() {
+    const t = curTab(); const y = window.scrollY; const same = lastTab === t.id; lastTab = t.id;
+    tabsBar.replaceChildren(...cfg.tabs.map(x => x.sep ? h('span', { class: 'tsep' }) : h('a', { href: '#' + x.id, role: 'tab', class: 'tab' + (x.id === t.id ? ' on' : '') }, x.label)));
+    const m = S.meta(); stamp.textContent = (S.ok() ? '● ' : '○ ') + 'Última alteração: ' + (m.updated ? new Date(m.updated).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—'); stamp.className = 'stamp' + (S.ok() ? '' : ' bad');
+    banners(); view.replaceChildren(t.render()); if (same) window.scrollTo(0, y); else window.scrollTo(0, 0);
+  }
+  S.rerender = draw; S.onChange(S.queueRender);
+  window.addEventListener('hashchange', draw); draw();
+};
+
+/* ============ SIOA · esquemas de dados (todas as áreas) ============ */
+const FR = (k, l, t, o) => Object.assign({ k, l, t }, o || {});
+const SEL = (k, l, options, o) => FR(k, l, 'select', Object.assign({ options }, o || {}));
+const STF = (opts, def, k, l) => SEL(k || 'status', l || 'Status', opts, { def: def || opts[0], req: 1 });
+const PRI = SEL('prioridade', 'Prioridade', PRIO, { def: 'Média' });
+const OBS = FR('obs', 'Observações', 'longtext');
+const REPF = [
+  SEL('rep', 'Repetição', ['Não repete', 'Diária', 'Semanal', 'Quinzenal', 'Mensal'], { def: 'Não repete' }),
+  FR('dias', 'Dias da semana (se semanal)', 'weekdays'),
+  FR('rep_ate', 'Repetir até', 'date')
+];
+const TASKST = ['A fazer', 'Em andamento', 'Concluído', 'Bloqueado', 'Cancelado'];
+const SRC = (ref, rf) => ({ ref, rf });
+const REFF = (k, l, ref, rf, o) => FR(k, l, 'ref', Object.assign({ ref, rf }, o || {}));
+const SUG = (k, l, list, o) => FR(k, l, 'ref', Object.assign({ sug: list }, o || {}));
+
+/* ============================== ACADÊMICO ============================== */
+reg({
+  key: 'ac_disciplinas', area: 'academico', label: 'Disciplinas', singular: 'Disciplina', ico: '📚', title: 'nome',
+  fields: [FR('nome', 'Disciplina / módulo', 'text', { req: 1 }), FR('periodo', 'Período / bloco', 'text'), FR('professor', 'Professor(a) / coordenação', 'text'),
+  FR('carga', 'Carga horária (h)', 'number'), FR('meta_nota', 'Meta de nota', 'number', { def: 8 }), STF(['Em andamento', 'Futura', 'Concluída'], 'Em andamento'), OBS],
+  cols: ['nome', 'periodo', 'professor', 'meta_nota', { l: 'Nota atual', fn: r => { const n = acNota(r.nome); return n == null ? '—' : num(n); } }, 'status'], done: ['Concluída']
+});
+reg({
+  key: 'ac_aulas', area: 'academico', label: 'Aulas e práticas', singular: 'Aula / prática', ico: '🩺', title: r => (r.tipo ? r.tipo + ' · ' : '') + (r.disciplina || r.tema || 'Aula'),
+  fields: [REFF('disciplina', 'Disciplina', 'ac_disciplinas', 'nome', { req: 1 }), SEL('tipo', 'Tipo', ['Aula teórica', 'Prática', 'CBL', 'Ambulatório', 'Plantão', 'Estágio', 'Monitoria', 'Seminário', 'Outro'], { def: 'Aula teórica' }), FR('tema', 'Tema', 'text'),
+  FR('data', 'Data (1ª ocorrência)', 'date', { req: 1, def: '@today' }), FR('hora', 'Início', 'time'), FR('hora_fim', 'Fim', 'time'), FR('local', 'Local', 'text'), ...REPF,
+  STF(['Agendada', 'Realizada', 'Cancelada'], 'Agendada'), OBS],
+  cols: ['disciplina', 'tipo', 'tema', 'data', 'hora', 'rep', 'status'], cal: { date: 'data', time: 'hora', end: 'hora_fim' }, dh: 2, done: ['Realizada']
+});
+reg({
+  key: 'ac_conteudos', area: 'academico', label: 'Conteúdos', singular: 'Conteúdo', ico: '🧠', title: r => (r.disciplina ? r.disciplina + ' · ' : '') + (r.tema || ''), status: 'dominio',
+  fields: [REFF('disciplina', 'Disciplina', 'ac_disciplinas', 'nome'), FR('tema', 'Tema / conteúdo', 'text', { req: 1 }), FR('data_aula', 'Data da aula', 'date'), FR('estudar_ate', 'Estudar até', 'date'),
+  SEL('dominio', 'Nível de domínio', ['Não iniciado', 'Estudando', 'Estudado', 'Revisado', 'Dominado'], { def: 'Não iniciado', req: 1 }),
+  SEL('confianca', 'Confiança (1–5)', ['1', '2', '3', '4', '5'], {}), REFF('prova', 'Cai em qual avaliação', 'ac_provas', 'titulo'), FR('fonte', 'Fonte / material', 'text'), PRI, FR('horas', 'Horas estimadas', 'number'), OBS],
+  cols: ['disciplina', 'tema', 'estudar_ate', 'dominio', { l: 'Conf.', fn: r => r.confianca ? '★'.repeat(+r.confianca) : '—' }, 'prioridade'],
+  dues: [['estudar_ate', 'Estudar']], task: true, done: ['Estudado', 'Revisado', 'Dominado'],
+  actions: [{ l: '🔁 Gerar revisões 1‑7‑30 dias', fn: r => genRevisoes(r) }]
+});
+reg({
+  key: 'ac_provas', area: 'academico', label: 'Provas e avaliações', singular: 'Avaliação', ico: '📝', title: r => r.titulo,
+  fields: [FR('titulo', 'Título', 'text', { req: 1 }), REFF('disciplina', 'Disciplina', 'ac_disciplinas', 'nome'), SEL('tipo', 'Tipo', ['Prova teórica', 'Prova prática', 'OSCE', 'Teste semanal', 'CBL', 'Seminário', 'Trabalho', 'Simulado', 'Prova de residência'], { def: 'Prova teórica' }),
+  FR('data', 'Data', 'date', { req: 1 }), FR('hora', 'Início', 'time'), FR('hora_fim', 'Fim', 'time'), FR('conteudo', 'Conteúdo cobrado', 'longtext'), FR('peso', 'Peso (%)', 'number'),
+  FR('nota', 'Nota obtida', 'number'), FR('nota_max', 'Nota máxima', 'number', { def: 10 }), PRI, STF(['Agendada', 'Realizada', 'Corrigida', 'Cancelada'], 'Agendada'), OBS],
+  cols: ['titulo', 'disciplina', 'tipo', 'data', 'hora', { l: 'Nota', fn: r => r.nota === '' || r.nota == null ? '—' : num(r.nota) + '/' + num(r.nota_max || 10) }, 'status'],
+  cal: { date: 'data', time: 'hora', end: 'hora_fim' }, dh: 2, done: ['Realizada', 'Corrigida']
+});
+reg({
+  key: 'ac_estudos', area: 'academico', label: 'Estudos e revisões', singular: 'Sessão de estudo', ico: '⏱️', title: r => (r.tipo || 'Estudo') + ' · ' + (r.tema || r.disciplina || ''),
+  fields: [FR('tema', 'Tema / conteúdo', 'text', { req: 1 }), REFF('disciplina', 'Disciplina', 'ac_disciplinas', 'nome'),
+  SEL('tipo', 'Tipo', ['Estudo novo', 'Revisão 24h', 'Revisão 7d', 'Revisão 30d', 'Resumo / mapa mental', 'Flashcards', 'Questões', 'Simulado', 'Leitura de artigo'], { def: 'Estudo novo' }),
+  FR('data', 'Data', 'date', { req: 1, def: '@today' }), FR('hora', 'Início', 'time'), FR('hora_fim', 'Fim', 'time'), ...REPF, PRI, STF(['Planejado', 'Concluído', 'Adiado', 'Cancelado'], 'Planejado'), FR('origem', '', 'hidden'), OBS],
+  cols: ['data', 'hora', 'tipo', 'tema', 'disciplina', 'status'], cal: { date: 'data', time: 'hora', end: 'hora_fim' }, dh: 1, task: true
+});
+reg({
+  key: 'ac_questoes', area: 'academico', label: 'Questões', singular: 'Registro de questões', ico: '✅', title: r => (r.disciplina || 'Questões') + ' · ' + (r.tema || ''), log: true, sort: 'data',
+  fields: [FR('data', 'Data', 'date', { req: 1, def: '@today' }), REFF('disciplina', 'Disciplina', 'ac_disciplinas', 'nome', { req: 1 }), FR('tema', 'Tema', 'text'),
+  SUG('fonte', 'Banco / fonte', ['MedTask', 'Banco da faculdade', 'Provas anteriores', 'Simulado', 'Outro']), FR('feitas', 'Questões feitas', 'number', { req: 1 }), FR('acertos', 'Acertos', 'number', { req: 1 }),
+  FR('lacuna', 'Erros / lacuna identificada', 'longtext')],
+  cols: ['data', 'disciplina', 'tema', 'fonte', 'feitas', 'acertos', { l: 'Aproveit.', fn: r => (+r.feitas > 0 ? Math.round(+r.acertos / +r.feitas * 100) + '%' : '—') }],
+  foot: L => { const f = sum(L, 'feitas'), a = sum(L, 'acertos'); return 'Total: ' + f + ' questões · ' + (f ? Math.round(a / f * 100) : 0) + '% de acerto'; }
+});
+reg({
+  key: 'ac_pesquisa', area: 'academico', label: 'IC, pesquisa e TCC', singular: 'Projeto / etapa', ico: '🔬', title: 'titulo',
+  fields: [FR('titulo', 'Projeto / etapa', 'text', { req: 1 }), SEL('tipo', 'Tipo', ['Iniciação científica', 'Pesquisa', 'TCC', 'Artigo', 'Revisão sistemática', 'Extensão', 'Monitoria', 'Liga acadêmica'], { def: 'Iniciação científica' }),
+  FR('orientador', 'Orientador(a)', 'text'), SEL('etapa', 'Etapa atual', ['Ideia', 'Revisão de literatura', 'Protocolo / CEP', 'Coleta de dados', 'Análise', 'Escrita', 'Revisão do orientador', 'Submissão', 'Concluído / publicado']),
+  FR('prazo', 'Próximo prazo', 'date'), FR('progresso', 'Progresso (%)', 'pct'), FR('horas', 'Horas estimadas', 'number'), PRI, STF(TASKST, 'A fazer'), OBS],
+  cols: ['titulo', 'tipo', 'etapa', 'orientador', 'prazo', { l: 'Prog.', fn: r => r.progresso === '' || r.progresso == null ? '—' : bar(r.progresso) }, 'status'], dues: [['prazo', '']], task: true, done: ['Concluído']
+});
+reg({
+  key: 'ac_congressos', area: 'academico', label: 'Congressos e produção', singular: 'Congresso / produção', ico: '🎤', title: 'titulo',
+  fields: [FR('titulo', 'Evento / produção', 'text', { req: 1 }), SEL('tipo', 'Tipo', ['Congresso', 'Resumo / pôster', 'Apresentação oral', 'Artigo', 'Capítulo de livro', 'Prêmio'], { def: 'Congresso' }), FR('local', 'Local / link', 'text'),
+  FR('data', 'Data do evento', 'date'), FR('data_fim', 'Término', 'date'), FR('prazo_sub', 'Prazo de submissão', 'date'), FR('custo', 'Custo estimado', 'money'), PRI,
+  STF(['Planejado', 'Inscrito', 'Submetido', 'Aceito', 'Apresentado', 'Publicado', 'Recusado', 'Cancelado'], 'Planejado'), OBS],
+  cols: ['titulo', 'tipo', 'data', 'prazo_sub', 'status'], cal: { date: 'data', endDate: 'data_fim' }, dues: [['prazo_sub', 'Submissão']], task: true, done: ['Apresentado', 'Publicado']
+});
+reg({
+  key: 'ac_curriculo', area: 'academico', label: 'Currículo p/ residência', singular: 'Item de currículo', ico: '🏅', title: 'item', sort: 'data',
+  fields: [FR('item', 'Atividade / título', 'text', { req: 1 }), SEL('categoria', 'Categoria', ['Iniciação científica', 'Publicação', 'Apresentação em congresso', 'Monitoria', 'Extensão', 'Liga acadêmica', 'Estágio / internato', 'Curso / certificação', 'Premiação', 'Liderança / gestão', 'Idiomas', 'Outro'], { req: 1 }),
+  FR('data', 'Data (real ou prevista)', 'date'), FR('horas_c', 'Carga horária', 'number'), SEL('relevancia', 'Peso estratégico (1–5)', ['1', '2', '3', '4', '5']), FR('comprovante', 'Certificado / comprovante arquivado', 'check'),
+  STF(['Planejado', 'Em andamento', 'Concluído'], 'Planejado'), OBS],
+  cols: ['item', 'categoria', 'data', { l: 'Peso', fn: r => r.relevancia ? '★'.repeat(+r.relevancia) : '—' }, { l: 'Comprov.', fn: r => r.comprovante ? '✓' : '—' }, 'status'], dues: [['data', '']], task: true, done: ['Concluído']
+});
+reg({
+  key: 'ac_marcos', area: 'academico', label: 'Calendário acadêmico', singular: 'Marco do calendário', ico: '🗓️', title: 'titulo', sort: 'data',
+  fields: [FR('titulo', 'Marco', 'text', { req: 1 }), SEL('tipo', 'Tipo', ['Início / fim de semestre', 'Semana de provas', 'Recesso / férias', 'Feriado', 'Prazo institucional', 'Outro'], { def: 'Prazo institucional' }), FR('data', 'Início', 'date', { req: 1 }), FR('data_fim', 'Término', 'date'), OBS],
+  cols: ['titulo', 'tipo', 'data', 'data_fim'], cal: { date: 'data', endDate: 'data_fim' },
+  fields_status_dummy: 1, status: 'tipo', done: []
+});
+reg({
+  key: 'ac_tarefas', area: 'academico', label: 'Tarefas', singular: 'Tarefa acadêmica', ico: '☑️', title: 'titulo',
+  fields: [FR('titulo', 'Tarefa', 'text', { req: 1 }), REFF('disciplina', 'Disciplina', 'ac_disciplinas', 'nome'), FR('prazo', 'Prazo', 'date', { req: 1 }), FR('hora_prazo', 'Hora', 'time'), PRI, FR('horas', 'Horas estimadas', 'number'), STF(TASKST, 'A fazer'), OBS],
+  cols: ['titulo', 'disciplina', 'prazo', 'prioridade', 'status'], dues: [['prazo', '']], task: true, done: ['Concluído']
+});
+
+/* ============================== ATLÉTICA ============================== */
+reg({
+  key: 'at_diretoria', area: 'atletica', label: 'Diretoria', singular: 'Membro', ico: '👥', title: r => (r.nome || '—') + (r.cargo ? ' — ' + r.cargo : ''),
+  fields: [FR('cargo', 'Cargo / diretoria', 'text', { req: 1 }), FR('nome', 'Nome', 'text', { req: 1 }), FR('contato', 'Contato', 'text'), FR('resp', 'Responsabilidades', 'longtext'), FR('desde', 'Na função desde', 'date'), STF(['Ativo', 'Vago', 'Afastado'], 'Ativo'), OBS],
+  cols: ['cargo', 'nome', 'contato', { l: 'Projetos', fn: r => S.list('at_projetos').filter(p => p.responsavel === r.nome && !['Concluído', 'Cancelado'].includes(p.status)).length + ' ativos' }, { l: 'Tarefas', fn: r => S.list('at_tarefas').filter(p => p.responsavel === r.nome && !['Concluído', 'Cancelado'].includes(p.status)).length + ' abertas' }, 'status'], done: []
+});
+reg({
+  key: 'at_projetos', area: 'atletica', label: 'Projetos', singular: 'Projeto', ico: '🧩', title: 'titulo',
+  fields: [FR('titulo', 'Projeto', 'text', { req: 1 }), REFF('responsavel', 'Responsável', 'at_diretoria', 'nome'), FR('inicio', 'Início', 'date'), FR('prazo', 'Prazo final', 'date'), FR('progresso', 'Progresso (%)', 'pct'), FR('orcamento', 'Orçamento previsto', 'money'), PRI, STF(TASKST, 'A fazer'), FR('desc', 'Descrição / objetivos', 'longtext')],
+  cols: ['titulo', 'responsavel', 'prazo', { l: 'Prog.', fn: r => r.progresso === '' || r.progresso == null ? '—' : bar(r.progresso) }, 'prioridade', 'status'], dues: [['prazo', '']], task: true, done: ['Concluído']
+});
+reg({
+  key: 'at_eventos', area: 'atletica', label: 'Eventos', singular: 'Evento', ico: '🎉', title: 'titulo',
+  fields: [FR('titulo', 'Evento', 'text', { req: 1 }), SEL('tipo', 'Tipo', ['Interatlética', 'Torneio', 'Festa', 'Calourada', 'Ação social / campanha', 'Workshop', 'Viagem', 'Treino aberto', 'Outro'], { def: 'Torneio' }),
+  FR('data', 'Data', 'date', { req: 1 }), FR('hora', 'Início', 'time'), FR('hora_fim', 'Fim', 'time'), FR('data_fim', 'Término (se vários dias)', 'date'), FR('local', 'Local', 'text'), REFF('responsavel', 'Responsável', 'at_diretoria', 'nome'),
+  FR('orcamento', 'Orçamento previsto (despesas)', 'money'), FR('receita_prev', 'Receita prevista', 'money'), FR('publico', 'Público esperado', 'number'), PRI, STF(['Planejado', 'Confirmado', 'Realizado', 'Cancelado', 'Adiado'], 'Planejado'), OBS],
+  cols: ['titulo', 'tipo', 'data', 'hora', 'local', 'responsavel', { l: 'Orçado × gasto', fn: r => { const g = gastoEvento(r.titulo); return money(r.orcamento) + ' × ' + money(g); } }, 'status'],
+  cal: { date: 'data', time: 'hora', end: 'hora_fim', endDate: 'data_fim' }, dh: 3, done: ['Realizado']
+});
+reg({
+  key: 'at_treinos', area: 'atletica', label: 'Treinos da Atlética', singular: 'Treino', ico: '🏐', title: r => 'Treino ' + (r.modalidade || ''),
+  fields: [SUG('modalidade', 'Modalidade', ['Futsal', 'Futebol', 'Vôlei', 'Handebol', 'Basquete', 'Natação', 'Atletismo', 'Judô', 'Tênis', 'Rugby'], { req: 1 }), FR('data', 'Data (1ª ocorrência)', 'date', { req: 1, def: '@today' }), FR('hora', 'Início', 'time'), FR('hora_fim', 'Fim', 'time'),
+  FR('local', 'Local', 'text'), FR('tecnico', 'Técnico(a) / responsável', 'text'), ...REPF, FR('presentes', 'Presentes (último)', 'number'), STF(['Agendado', 'Realizado', 'Cancelado'], 'Agendado'), OBS],
+  cols: ['modalidade', 'data', 'hora', 'local', 'tecnico', 'rep', 'status'], cal: { date: 'data', time: 'hora', end: 'hora_fim' }, dh: 2, done: ['Realizado']
+});
+reg({
+  key: 'at_financeiro', area: 'atletica', label: 'Orçamento e caixa', singular: 'Lançamento', ico: '💰', title: r => (r.tipo === 'Receita' ? '＋ ' : '－ ') + (r.descricao || ''), log: true, sort: 'data',
+  fields: [FR('descricao', 'Descrição', 'text', { req: 1 }), SEL('tipo', 'Tipo', ['Receita', 'Despesa'], { req: 1, def: 'Despesa' }), SUG('categoria', 'Categoria', ['Patrocínio', 'Sócios / mensalidade', 'Venda de produtos', 'Inscrições', 'Eventos', 'Material esportivo', 'Transporte', 'Marketing', 'Uniformes', 'Administrativo', 'Outros']),
+  FR('valor', 'Valor (R$)', 'money', { req: 1 }), FR('data', 'Data do lançamento', 'date', { req: 1, def: '@today' }), REFF('evento', 'Evento / projeto', 'at_eventos', 'titulo'), FR('vencimento', 'Vencimento (conta a pagar/receber)', 'date'),
+  STF(['Previsto', 'Pago', 'Recebido', 'Cancelado'], 'Previsto'), OBS],
+  cols: ['data', 'descricao', 'tipo', 'categoria', { l: 'Valor', fn: r => (r.tipo === 'Receita' ? '<span class="pos">' : '<span class="neg">−') + money(r.valor) + '</span>', html: 1 }, 'evento', 'status'],
+  dues: [['vencimento', '']], task: true, done: ['Pago', 'Recebido'], dvFn: r => r.tipo === 'Receita' ? 'Recebido' : 'Pago',
+  foot: L => { const a = caixa(L); return 'Realizado: ' + money(a.rec) + ' recebidos − ' + money(a.des) + ' pagos = saldo ' + money(a.rec - a.des) + ' · Previsto em aberto: ' + money(a.prec - a.pdes); }
+});
+reg({
+  key: 'at_patrocinadores', area: 'atletica', label: 'Patrocinadores', singular: 'Patrocinador', ico: '🤝', title: 'empresa', status: 'estagio',
+  fields: [FR('empresa', 'Empresa / parceiro', 'text', { req: 1 }), FR('contato', 'Contato (nome, telefone, e‑mail)', 'text'), FR('valor', 'Valor proposto / fechado', 'money'), FR('contrapartida', 'Contrapartidas', 'longtext'),
+  SEL('estagio', 'Estágio do funil', ['Prospecção', 'Contato feito', 'Proposta enviada', 'Negociação', 'Fechado', 'Perdido'], { def: 'Prospecção', req: 1 }), FR('proximo', 'Próximo contato', 'date'), FR('vigencia', 'Fim da vigência', 'date'), REFF('responsavel', 'Responsável', 'at_diretoria', 'nome'), PRI, OBS],
+  cols: ['empresa', 'contato', 'valor', 'estagio', 'proximo', 'responsavel'], dues: [['proximo', 'Contatar']], task: true, done: ['Fechado', 'Perdido']
+});
+reg({
+  key: 'at_reunioes', area: 'atletica', label: 'Reuniões', singular: 'Reunião', ico: '🗣️', title: 'titulo',
+  fields: [FR('titulo', 'Reunião', 'text', { req: 1 }), SEL('tipo', 'Tipo', ['Diretoria', 'Geral', 'Com patrocinador', 'Com a faculdade / DA', 'Interatlética', 'Outra'], { def: 'Diretoria' }), FR('data', 'Data (1ª ocorrência)', 'date', { req: 1 }), FR('hora', 'Início', 'time'), FR('hora_fim', 'Fim', 'time'),
+  FR('local', 'Local / link', 'text'), ...REPF, FR('pauta', 'Pauta', 'longtext'), FR('participantes', 'Participantes', 'text'), FR('ata', 'Ata / decisões', 'longtext'), STF(['Agendada', 'Realizada', 'Cancelada'], 'Agendada')],
+  cols: ['titulo', 'tipo', 'data', 'hora', 'local', 'rep', 'status'], cal: { date: 'data', time: 'hora', end: 'hora_fim' }, dh: 1, done: ['Realizada']
+});
+reg({
+  key: 'at_tarefas', area: 'atletica', label: 'Tarefas', singular: 'Tarefa da Atlética', ico: '☑️', title: 'titulo',
+  fields: [FR('titulo', 'Tarefa', 'text', { req: 1 }), REFF('responsavel', 'Responsável', 'at_diretoria', 'nome'), REFF('projeto', 'Projeto', 'at_projetos', 'titulo'), REFF('evento', 'Evento', 'at_eventos', 'titulo'), FR('prazo', 'Prazo', 'date', { req: 1 }), PRI, FR('horas', 'Horas estimadas', 'number'), STF(TASKST, 'A fazer'), OBS],
+  cols: ['titulo', 'responsavel', 'projeto', 'prazo', 'prioridade', 'status'], dues: [['prazo', '']], task: true, done: ['Concluído']
+});
+
+/* ============================== PESSOAL / PROFISSIONAL ============================== */
+reg({
+  key: 'pe_treinos', area: 'pessoal', label: 'Treinos', singular: 'Treino', ico: '🏋️', title: r => r.titulo,
+  fields: [FR('titulo', 'Treino', 'text', { req: 1 }), SUG('tipo', 'Tipo', ['Força', 'Técnico / tático', 'Corrida', 'Natação', 'Mobilidade', 'Jogo‑treino', 'Condicionamento']), FR('data', 'Data (1ª ocorrência)', 'date', { req: 1, def: '@today' }), FR('hora', 'Início', 'time'), FR('hora_fim', 'Fim', 'time'),
+  FR('local', 'Local', 'text'), SEL('rpe', 'Esforço percebido (RPE 1–10)', ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']), ...REPF, STF(['Planejado', 'Concluído', 'Não realizado', 'Cancelado'], 'Planejado'), OBS],
+  cols: ['titulo', 'tipo', 'data', 'hora', 'rep', 'rpe', 'status'], cal: { date: 'data', time: 'hora', end: 'hora_fim' }, dh: 1.5, task: true, done: ['Concluído']
+});
+reg({
+  key: 'pe_competicoes', area: 'pessoal', label: 'Competições', singular: 'Competição', ico: '🥇', title: 'titulo',
+  fields: [FR('titulo', 'Competição / compromisso', 'text', { req: 1 }), FR('modalidade', 'Modalidade / categoria', 'text'), FR('data', 'Data', 'date', { req: 1 }), FR('data_fim', 'Término', 'date'), FR('hora', 'Horário', 'time'), FR('local', 'Local', 'text'),
+  FR('prazo_insc', 'Prazo de inscrição', 'date'), FR('custo', 'Custo estimado', 'money'), FR('resultado', 'Resultado / colocação', 'text'), PRI, STF(['Planejada', 'Inscrita', 'Realizada', 'Cancelada'], 'Planejada'), OBS],
+  cols: ['titulo', 'modalidade', 'data', 'local', 'prazo_insc', 'resultado', 'status'], cal: { date: 'data', time: 'hora', endDate: 'data_fim' }, dh: 4, dues: [['prazo_insc', 'Inscrição']], task: true, done: ['Realizada']
+});
+reg({
+  key: 'pe_recuperacao', area: 'pessoal', label: 'Recuperação', singular: 'Registro de recuperação', ico: '🛌', title: r => r.tipo || 'Recuperação', log: true, sort: 'data',
+  fields: [FR('data', 'Data', 'date', { req: 1, def: '@today' }), SEL('tipo', 'Tipo', ['Registro diário', 'Fisioterapia', 'Massagem', 'Crioterapia', 'Descanso ativo', 'Nutrição', 'Consulta / exame'], { def: 'Registro diário', req: 1 }), FR('hora', 'Horário (se agendado)', 'time'),
+  FR('sono', 'Sono (horas)', 'number'), SEL('fadiga', 'Fadiga (1 leve – 5 extrema)', ['1', '2', '3', '4', '5']), SEL('dor', 'Dor / desconforto (1–5)', ['1', '2', '3', '4', '5']), STF(['Realizado', 'Agendado', 'Cancelado'], 'Realizado'), OBS],
+  cols: ['data', 'tipo', 'sono', 'fadiga', 'dor', 'status'], cal: { date: 'data', time: 'hora', when: r => r.status === 'Agendado' }, dh: 1, done: ['Realizado']
+});
+reg({
+  key: 'pe_medtask', area: 'pessoal', label: 'MedTask', singular: 'Entrega MedTask', ico: '🩵', title: 'entrega',
+  fields: [FR('entrega', 'Entrega / ação', 'text', { req: 1 }), SEL('tipo', 'Tipo', ['Reels', 'Carrossel / post', 'Stories', 'Cupom / código', 'Evento / ação', 'Reunião', 'Relatório', 'Outro'], { def: 'Reels' }), FR('prazo', 'Prazo', 'date', { req: 1 }),
+  FR('contato', 'Contato na marca', 'text'), FR('valor', 'Compensação / comissão', 'money'), FR('link', 'Link do material', 'url'), FR('resultado', 'Resultado / métricas', 'longtext'), PRI, STF(['A fazer', 'Em produção', 'Aguardando aprovação', 'Entregue', 'Cancelado'], 'A fazer'), OBS],
+  cols: ['entrega', 'tipo', 'prazo', 'prioridade', 'status'], dues: [['prazo', '']], task: true, done: ['Entregue']
+});
+reg({
+  key: 'pe_conteudo', area: 'pessoal', label: 'Calendário editorial', singular: 'Conteúdo', ico: '📸', title: r => (r.formato ? r.formato + ' · ' : '') + r.tema, status: 'status',
+  fields: [FR('tema', 'Tema / título', 'text', { req: 1 }), SEL('formato', 'Formato', ['Reels', 'Carrossel', 'Post estático', 'Stories', 'Live', 'Colab'], { def: 'Reels' }),
+  SUG('pilar', 'Pilar de conteúdo', ['Rotina de Medicina', 'Estudo / dicas', 'Atlética', 'Esporte / treino', 'MedTask / publi', 'Bastidores', 'Outro']), FR('data', 'Data de publicação', 'date', { req: 1 }), FR('hora', 'Horário', 'time'),
+  FR('produzir_ate', 'Produzir até', 'date'), STF(['Ideia', 'Roteiro', 'Gravado', 'Editado', 'Agendado', 'Publicado', 'Cancelado'], 'Ideia'), FR('parceria', 'Parceria / publi (marca)', 'text'), FR('link', 'Link do post', 'url'),
+  FR('alcance', 'Alcance', 'number'), FR('engaj', 'Engajamento (interações)', 'number'), FR('legenda', 'Roteiro / legenda', 'longtext'), PRI],
+  cols: ['data', 'formato', 'tema', 'pilar', 'produzir_ate', 'status'], cal: { date: 'data', time: 'hora' }, dh: 0.5, dues: [['produzir_ate', 'Produzir']], task: true, done: ['Publicado', 'Agendado']
+});
+reg({
+  key: 'pe_parcerias', area: 'pessoal', label: 'Parcerias e publis', singular: 'Parceria', ico: '🏷️', title: 'marca',
+  fields: [FR('marca', 'Marca', 'text', { req: 1 }), FR('entregaveis', 'Entregáveis combinados', 'longtext'), FR('valor', 'Valor / permuta', 'money'), FR('prazo', 'Próximo prazo', 'date'), FR('contato', 'Contato', 'text'), FR('contrato', 'Contrato assinado', 'check'),
+  PRI, STF(['Prospecção', 'Negociação', 'Fechada', 'Em execução', 'Entregue', 'Cancelada'], 'Prospecção'), OBS],
+  cols: ['marca', 'valor', 'prazo', 'prioridade', 'status'], dues: [['prazo', '']], task: true, done: ['Entregue']
+});
+reg({
+  key: 'pe_instagram', area: 'pessoal', label: 'Métricas Instagram', singular: 'Registro de métricas', ico: '📈', title: r => 'Métricas ' + fmtD(r.data), log: true, sort: 'data',
+  fields: [FR('data', 'Data', 'date', { req: 1, def: '@today' }), FR('seguidores', 'Seguidores', 'number', { req: 1 }), FR('alcance', 'Alcance (30d)', 'number'), FR('engaj', 'Taxa de engajamento (%)', 'number'), FR('visitas', 'Visitas ao perfil', 'number'), OBS],
+  cols: ['data', 'seguidores', 'alcance', 'engaj', 'visitas'], status: 'none'
+});
+reg({
+  key: 'pe_tarefas', area: 'pessoal', label: 'Tarefas', singular: 'Tarefa pessoal', ico: '☑️', title: 'titulo',
+  fields: [FR('titulo', 'Tarefa', 'text', { req: 1 }), SEL('ambito', 'Âmbito', ['Esporte', 'Instagram', 'MedTask', 'Profissional', 'Pessoal'], {}), FR('prazo', 'Prazo', 'date', { req: 1 }), PRI, FR('horas', 'Horas estimadas', 'number'), STF(TASKST, 'A fazer'), OBS],
+  cols: ['titulo', 'ambito', 'prazo', 'prioridade', 'status'], dues: [['prazo', '']], task: true, done: ['Concluído']
+});
+
+/* ============================== METAS (todas as áreas) ============================== */
+reg({
+  key: 'metas', area: 'geral', label: 'Metas', singular: 'Meta', ico: '🎯', title: 'titulo', status: 'none',
+  fields: [FR('titulo', 'Meta', 'text', { req: 1 }), SEL('area', 'Área', [['academico', 'Acadêmico'], ['atletica', 'Atlética'], ['pessoal', 'Pessoal e profissional'], ['geral', 'Geral']], { def: 'academico', req: 1 }),
+  SEL('periodo', 'Período', ['Mensal', 'Anual'], { def: 'Mensal', req: 1 }), FR('ano', 'Ano', 'number', { def: '@year', req: 1 }),
+  SEL('mes', 'Mês (para metas mensais)', [['1', 'janeiro'], ['2', 'fevereiro'], ['3', 'março'], ['4', 'abril'], ['5', 'maio'], ['6', 'junho'], ['7', 'julho'], ['8', 'agosto'], ['9', 'setembro'], ['10', 'outubro'], ['11', 'novembro'], ['12', 'dezembro']], { def: '@month' }),
+  FR('alvo', 'Alvo', 'number', { req: 1 }), FR('atual', 'Valor atual', 'number', { def: 0 }), FR('unidade', 'Unidade (ex.: questões, posts, R$)', 'text'), OBS],
+  cols: ['titulo', 'area', 'periodo', { l: 'Competência', fn: r => r.periodo === 'Anual' ? r.ano : (MESES[(+r.mes || 1) - 1] || '') + '/' + r.ano }, { l: 'Progresso', fn: r => bar(S.metaPct(r)) + ' <small>' + num(r.atual) + '/' + num(r.alvo) + ' ' + esc(r.unidade || '') + '</small>', html: 1 }]
+});
+
+/* ---------- funções de apoio dos esquemas ---------- */
+function sum(L, k) { return L.reduce((a, r) => a + (+r[k] || 0), 0); }
+function bar(p) { p = Math.max(0, Math.min(100, +p || 0)); return '<span class="mb"><i style="width:' + p + '%"></i></span> <small>' + Math.round(p) + '%</small>'; }
+function acNota(nome) {
+  const L = S.list('ac_provas').filter(p => p.disciplina === nome && p.nota !== '' && p.nota != null);
+  if (!L.length) return null;
+  const pesos = L.reduce((a, p) => a + (+p.peso || 0), 0);
+  if (pesos > 0) return L.reduce((a, p) => a + (+p.nota / (+p.nota_max || 10) * 10) * (+p.peso || 0), 0) / pesos;
+  return L.reduce((a, p) => a + (+p.nota / (+p.nota_max || 10) * 10), 0) / L.length;
+}
+function caixa(L) {
+  const o = { rec: 0, des: 0, prec: 0, pdes: 0 };
+  L.forEach(r => {
+    const v = +r.valor || 0; if (r.status === 'Cancelado') return;
+    if (r.tipo === 'Receita') { if (r.status === 'Recebido') o.rec += v; else o.prec += v; }
+    else { if (r.status === 'Pago') o.des += v; else o.pdes += v; }
+  });
+  return o;
+}
+function gastoEvento(titulo) { return S.list('at_financeiro').filter(r => r.evento === titulo && r.tipo === 'Despesa' && r.status !== 'Cancelado').reduce((a, r) => a + (+r.valor || 0), 0); }
+function genRevisoes(c) {
+  const base = c.data_aula || today(); const mk = (n, tipo) => ({ tema: c.tema, disciplina: c.disciplina || '', tipo, data: addD(base, n), status: 'Planejado', prioridade: c.prioridade || 'Média', origem: c.id });
+  const ex = S.list('ac_estudos').filter(e => e.origem === c.id).map(e => e.tipo);
+  const want = [[1, 'Revisão 24h'], [7, 'Revisão 7d'], [30, 'Revisão 30d']].filter(([, t]) => !ex.includes(t));
+  if (!want.length) { S.toast('As revisões deste conteúdo já foram geradas.'); return; }
+  S.addMany(want.map(([n, t]) => ['ac_estudos', mk(n, t)]));
+  S.toast(want.length + ' revisões criadas em “Estudos e revisões”.');
+}
+
+/* ============ SIOA · visões compartilhadas (calendário, semana, tarefas, metas, carga…) ============ */
+S.view = {};
+const WKN = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+const sortOcc = (a, b) => (a.time || (a.kind === 'prazo' ? '24:00' : '23:59')).localeCompare(b.time || (b.kind === 'prazo' ? '24:00' : '23:59')) || a.title.localeCompare(b.title);
+const whenTxt = o => o.kind === 'prazo' ? 'prazo' : (o.time ? o.time + (o.end ? '–' + o.end : '') : 'dia todo');
+const dayLabel = d => { const x = pd(d); return (d === today() ? 'Hoje · ' : d === addD(today(), 1) ? 'Amanhã · ' : '') + DSEM[x.getDay()] + ' ' + fmtDM(d); };
+const navBtn = (l, fn, t) => h('button', { class: 'btn sm', title: t, onclick: fn }, l);
+
+function itemRow(o, opt) {
+  opt = opt || {}; const late = S.late(o);
+  const dt = opt.date ? fmtDM(o.day || o.date) + (o.time ? ' ' + o.time : '') : whenTxt(o);
+  return h('div', { class: 'irow ar-' + o.area + (o.done ? ' done' : '') + (late ? ' late' : ''), onclick: () => S.edit(o.col, o.id) },
+    o.task ? h('input', { type: 'checkbox', class: 'tcb', checked: o.done, title: o.done ? 'Reabrir' : 'Concluir', onclick: e => { e.stopPropagation(); o.rec ? S.toggleOcc(o.col, o.id, o.day) : S.toggle(o.col, o.id); } }) : h('i', { class: 'dot' }),
+    h('div', { class: 'im' }, h('div', { class: 'it' }, (o.kind === 'prazo' ? '◆ ' : '') + o.title),
+      h('div', { class: 'is', html: areaChip(o.area) + ' <span>' + esc(o.label) + '</span>' + (o.rec ? ' <span title="repete">↻</span>' : '') })),
+    h('div', { class: 'ir' }, h('div', { class: 'dt' + (late ? ' late' : '') }, dt + (opt.rel && !o.rec ? ' · ' + rel(o.day || o.date) : '')), setHTML(h('div'), chipP(o.prio))));
+}
+S.itemRow = itemRow;
+
+/* ---------- calendário mensal ---------- */
+S.view.month = function (f) {
+  const ym = ui.month || (ui.month = today().slice(0, 7)); const [Y, M] = ym.split('-').map(Number);
+  const first = ym + '-01', gs = mon(first), ge = addD(gs, 41), T = today();
+  const occ = S.occ(gs, ge, f).sort(sortOcc); const by = {}; occ.forEach(o => (by[o.day] = by[o.day] || []).push(o));
+  const cd = new Set(S.conflicts(gs, ge, f).map(c => c.day));
+  const sel = ui.day || (ui.day = T);
+  const go = n => () => { ui.month = addM(ym, n); S.saveUI(); S.rerender(); };
+  const card = h('section', { class: 'card' });
+  card.append(h('div', { class: 'ch' }, h('h3', null, mlabel(ym).replace(/^./, c => c.toUpperCase())), h('div', { class: 'row' }, navBtn('◀', go(-1), 'Mês anterior'), navBtn('Hoje', () => { ui.month = T.slice(0, 7); ui.day = T; S.rerender(); }), navBtn('▶', go(1), 'Próximo mês'))));
+  const grid = h('div', { class: 'mcal' }); WKN.forEach(n => grid.append(h('div', { class: 'mh' }, n)));
+  for (let i = 0; i < 42; i++) {
+    const d = addD(gs, i), L = by[d] || [], out = pd(d).getMonth() + 1 !== M;
+    const cell = h('div', { class: 'mc' + (out ? ' out' : '') + (d === T ? ' today' : '') + (d === sel ? ' sel' : ''), onclick: () => { ui.day = d; S.rerender(); } },
+      h('div', { class: 'mn' }, h('span', null, String(pd(d).getDate())), cd.has(d) ? h('span', { class: 'cfl', title: 'Conflito de horário' }, '⚠') : null));
+    L.slice(0, 3).forEach(o => cell.append(h('div', { class: 'mchip ar-' + o.area + (o.done ? ' done' : '') + (S.late(o) ? ' late' : ''), title: o.title + ' · ' + whenTxt(o), onclick: e => { e.stopPropagation(); S.edit(o.col, o.id); } }, (o.kind === 'prazo' ? '◆ ' : '') + (o.time ? o.time + ' ' : '') + o.title)));
+    if (L.length > 3) cell.append(h('div', { class: 'more' }, '+' + (L.length - 3) + ' mais'));
+    grid.append(cell);
+  }
+  card.append(h('div', { class: 'cb' }, h('div', { class: 'scrollx' }, grid)));
+  const dayL = (by[sel] || (sel >= gs && sel <= ge ? [] : S.occ(sel, sel, f).sort(sortOcc)));
+  const det = h('section', { class: 'card' }, h('div', { class: 'ch' }, h('h3', null, dayLabel(sel)), h('div', { class: 'row' }, navBtn('＋ Adicionar neste dia', () => S.addPicker(sel, f && f.areas && f.areas.length < 3 ? f.areas : null)))));
+  const body = h('div', { class: 'cb' }); if (!dayL.length) body.append(h('div', { class: 'empty sm' }, 'Nada agendado neste dia.')); else dayL.forEach(o => body.append(itemRow(o)));
+  const fr = S.free(sel); if (sel >= T && fr.length) body.append(h('div', { class: 'free' }, 'Janelas livres (7h–22h): ' + fr.map(([a, b]) => m2t(a) + '–' + m2t(b)).join(' · ')));
+  det.append(body);
+  return h('div', { class: 'stack' }, card, det);
+};
+
+/* ---------- agenda semanal em grade de horários ---------- */
+S.view.week = function (f) {
+  const ws = ui.week || (ui.week = mon(today())), T = today(), days = [...Array(7)].map((_, i) => addD(ws, i));
+  const occ = S.occ(ws, addD(ws, 6), f), HP = 44, H0 = 6, H1 = 23;
+  const hrs = occ.reduce((a, o) => a + (o.hours || 0), 0);
+  const card = h('section', { class: 'card' });
+  const go = n => () => { ui.week = addD(ws, 7 * n); S.rerender(); };
+  card.append(h('div', { class: 'ch' }, h('h3', null, 'Semana de ' + fmtDM(ws) + ' a ' + fmtDM(days[6]), h('small', { class: 'dim' }, ' · ' + num(hrs) + ' h planejadas')), h('div', { class: 'row' }, navBtn('◀', go(-1)), navBtn('Esta semana', () => { ui.week = mon(T); S.rerender(); }), navBtn('▶', go(1)))));
+  const g = h('div', { class: 'wk' }); g.append(h('div', { class: 'wh corner' }));
+  days.forEach((d, i) => g.append(h('div', { class: 'wh' + (d === T ? ' today' : ''), onclick: () => { ui.day = d; ui.month = d.slice(0, 7); } }, WKN[i], h('b', null, String(pd(d).getDate())))));
+  g.append(h('div', { class: 'wl' }, 'dia'));
+  days.forEach(d => { const c = h('div', { class: 'wad' }); occ.filter(o => o.day === d && !(o.kind === 'evento' && o.time)).sort(sortOcc).forEach(o => c.append(h('div', { class: 'mchip ar-' + o.area + (o.done ? ' done' : '') + (S.late(o) ? ' late' : ''), title: o.title, onclick: () => S.edit(o.col, o.id) }, (o.kind === 'prazo' ? '◆ ' : '') + o.title))); g.append(c); });
+  const hl = h('div', { class: 'whrs' }); for (let x = H0; x < H1; x++) hl.append(h('div', { style: 'height:' + HP + 'px' }, h('span', null, x + 'h')));
+  g.append(hl);
+  days.forEach(d => {
+    const col_ = h('div', { class: 'wcol' + (d === T ? ' today' : ''), style: 'height:' + (H1 - H0) * HP + 'px' });
+    const L = occ.filter(o => o.day === d && o.kind === 'evento' && o.time).map(o => { const s = Math.max(H0 * 60, t2m(o.time)); return { o, s, e: Math.min(H1 * 60, s + Math.max(30, Math.round((o.hours || 1) * 60))) }; }).sort((a, b) => a.s - b.s || b.e - a.e);
+    let cl = [], cend = -1; const flush = () => { const cols = []; cl.forEach(x => { let i = cols.findIndex(c => c <= x.s); if (i < 0) { i = cols.length; cols.push(0); } cols[i] = x.e; x.c = i; }); cl.forEach(x => { x.n = cols.length; }); cl = []; };
+    const all = []; L.forEach(x => { if (cl.length && x.s >= cend) { all.push(...cl); flush(); cend = -1; } cl.push(x); cend = Math.max(cend, x.e); }); if (cl.length) { all.push(...cl); flush(); }
+    all.forEach(x => {
+      const o = x.o; col_.append(h('div', { class: 'wev ar-' + o.area + (x.n > 1 ? ' cf' : '') + (o.done ? ' done' : ''), title: o.title + '\n' + whenTxt(o) + (x.n > 1 ? '\n⚠ conflito de horário' : ''), style: 'top:' + (x.s - H0 * 60) / 60 * HP + 'px;height:' + Math.max(20, (x.e - x.s) / 60 * HP - 2) + 'px;left:' + x.c / x.n * 100 + '%;width:' + 100 / x.n + '%', onclick: () => S.edit(o.col, o.id) }, h('b', null, o.time), ' ' + o.title));
+    });
+    if (d === T) { const n = new Date(), mm = n.getHours() * 60 + n.getMinutes(); if (mm >= H0 * 60 && mm <= H1 * 60) col_.append(h('div', { class: 'now', style: 'top:' + (mm - H0 * 60) / 60 * HP + 'px' })); }
+    g.append(col_);
+  });
+  card.append(h('div', { class: 'cb' }, h('div', { class: 'scrollx' }, g)));
+  card.append(h('div', { class: 'cb dim small' }, '◆ = prazo · blocos com contorno vermelho = conflito de horário · itens sem horário aparecem na linha “dia”.'));
+  return card;
+};
+
+/* ---------- próximos compromissos ---------- */
+S.view.upcoming = function (f, days, limit, title) {
+  const T = today(), occ = S.occ(T, addD(T, days), f).filter(o => !o.done).sort((a, b) => a.day.localeCompare(b.day) || sortOcc(a, b));
+  const c = h('section', { class: 'card' }, h('div', { class: 'ch' }, h('h3', null, title || 'Próximos ' + days + ' dias')));
+  const b = h('div', { class: 'cb' }); if (!occ.length) b.append(h('div', { class: 'empty sm' }, 'Nada nos próximos ' + days + ' dias.'));
+  let cur = ''; occ.slice(0, limit || 12).forEach(o => { if (o.day !== cur) { cur = o.day; b.append(h('div', { class: 'dh' }, dayLabel(o.day))); } b.append(itemRow(o)); });
+  if (occ.length > (limit || 12)) b.append(h('div', { class: 'dim small' }, '+ ' + (occ.length - (limit || 12)) + ' itens adiante'));
+  c.append(b); return c;
+};
+
+/* ---------- tarefas e prazos ---------- */
+S.view.tasks = function (f) {
+  f = f || {}; const T = today(), W = addD(T, 7);
+  const base = S.items(f.areas).filter(i => i.task && !i.inactive && (!f.prio || i.prio === f.prio));
+  let L = base.filter(i => !i.rep).concat(S.between(addD(T, -7), W, base.filter(i => i.rep)));
+  const late = L.filter(S.late), pend = L.filter(i => !i.done && !S.late(i)), done = L.filter(i => i.done);
+  const inP = i => (!f.from || i.date >= f.from) && (!f.to || i.date <= f.to);
+  const by = (a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || '') || a.title.localeCompare(b.title);
+  const groups = [];
+  const st = f.status || '';
+  if (st !== 'done') { groups.push(['⚠ Atrasadas', late.sort(by), 'late']); }
+  if (st === '' || st === 'pend') {
+    groups.push(['Hoje', pend.filter(i => i.date === T && inP(i)).sort(by)], ['Próximos 7 dias', pend.filter(i => i.date > T && i.date <= W && inP(i)).sort(by)], ['Depois', pend.filter(i => i.date > W && inP(i)).sort(by)]);
+    if (!f.status) groups.push(['✓ Concluídas (30 mais recentes)', done.filter(inP).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30), 'ok']);
+  }
+  if (st === 'done') groups.push(['✓ Concluídas', done.filter(inP).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 80), 'ok']);
+  const tot = L.length, d = done.length;
+  const c = h('section', { class: 'card' }, h('div', { class: 'ch' }, h('h3', null, 'Tarefas e prazos', h('small', { class: 'dim' }, ' · ' + (tot - d) + ' abertas · ' + d + ' concluídas · ' + late.length + ' atrasadas')), h('div', { class: 'row' }, navBtn('＋ Nova tarefa / prazo', () => S.addPicker(null, f.areas && f.areas.length < 3 ? f.areas : null)))));
+  const b = h('div', { class: 'cb' }); let any = false;
+  groups.forEach(([t, arr, k]) => { if (!arr.length) return; any = true; b.append(h('div', { class: 'gh ' + (k || '') }, t + ' (' + arr.length + ')')); arr.forEach(o => b.append(itemRow(o, { date: true, rel: !o.done }))); });
+  if (!any) b.append(h('div', { class: 'empty' }, 'Nenhuma tarefa com estes filtros. Os prazos cadastrados nos painéis (tarefas, provas, entregas, projetos…) aparecem aqui automaticamente.'));
+  c.append(b); return c;
+};
+
+/* ---------- metas ---------- */
+S.view.metas = function (f) {
+  f = f || {}; const ym = ui.metaYM || (ui.metaYM = today().slice(0, 7)); const [Y, M] = ym.split('-').map(Number);
+  const areas = f.areas || ['academico', 'atletica', 'pessoal', 'geral'];
+  const list = S.metasFor(ym, areas);
+  const T = new Date(), cur = T.getFullYear() === Y;
+  const expMonth = cur && T.getMonth() + 1 === M ? Math.round(T.getDate() / new Date(Y, M, 0).getDate() * 100) : (cur && T.getMonth() + 1 > M ? 100 : null);
+  const expYear = cur ? Math.round((T - new Date(Y, 0, 1)) / (365 * 864e5) * 100) : (T.getFullYear() > Y ? 100 : null);
+  const go = n => () => { ui.metaYM = addM(ym, n); S.rerender(); };
+  const root = h('section', { class: 'card' }, h('div', { class: 'ch' }, h('h3', null, 'Metas · ' + MESES[M - 1] + ' de ' + Y), h('div', { class: 'row' }, navBtn('◀', go(-1)), navBtn('Este mês', () => { ui.metaYM = today().slice(0, 7); S.rerender(); }), navBtn('▶', go(1)),
+    h('button', { class: 'btn pri sm', onclick: () => S.edit('metas', null, { ano: Y, mes: String(M), area: areas.length === 1 ? areas[0] : 'academico' }) }, '＋ Meta'))));
+  const b = h('div', { class: 'cb' });
+  const mk = r => {
+    const p = S.metaPct(r), exp = r.periodo === 'Anual' ? expYear : expMonth, behind = exp != null && p < exp - 10 && p < 100;
+    return h('div', { class: 'meta ar-' + (r.area || 'geral') }, h('div', { class: 'mt' }, h('b', null, r.titulo), setHTML(h('span'), areaChip(r.area || 'geral'))),
+      h('div', { class: 'mbar' }, h('i', { style: 'width:' + p + '%' }), exp != null ? h('u', { style: 'left:' + exp + '%', title: 'Ritmo esperado hoje: ' + exp + '%' }) : null),
+      h('div', { class: 'mf' }, h('input', { type: 'number', step: 'any', value: r.atual == null ? 0 : r.atual, title: 'Atualize o valor atual', onchange: e => S.upd('metas', r.id, { atual: Number(e.target.value) || 0 }) }),
+        h('span', null, ' / ' + num(r.alvo) + ' ' + (r.unidade || '') + ' · ' + p + '%'), p >= 100 ? h('span', { class: 'chip ok' }, 'Meta batida') : behind ? h('span', { class: 'chip warn' }, 'Abaixo do ritmo') : null, h('span', { class: 'sp' }), h('button', { class: 'ib', onclick: () => S.edit('metas', r.id) }, '✎')));
+  };
+  [['Mensais', list.filter(r => r.periodo !== 'Anual')], ['Anuais · ' + Y, list.filter(r => r.periodo === 'Anual')]].forEach(([t, arr]) => {
+    b.append(h('div', { class: 'gh' }, t + ' (' + arr.length + ')'));
+    if (!arr.length) b.append(h('div', { class: 'empty sm' }, 'Nenhuma meta. Use “＋ Meta” (ex.: 400 questões/mês, 4 posts/semana, fechar R$ 10.000 em patrocínio).'));
+    else b.append(h('div', { class: 'mgrid' }, arr.map(mk)));
+  });
+  b.append(h('div', { class: 'dim small' }, 'A marca vertical na barra mostra onde você deveria estar hoje para fechar a meta no prazo.'));
+  root.append(b); return root;
+};
+
+/* ---------- carga de trabalho / onde o tempo está indo ---------- */
+S.view.workload = function (f) {
+  f = f || {}; const mode = ui.wlMode || 'future', nW = ui.wlWeeks || 6, lim = ui.wlMax || 10, T = today(), ws = mon(T);
+  const from = mode === 'future' ? ws : addD(ws, -7 * nW), to = mode === 'future' ? addD(ws, 7 * nW - 1) : addD(T, -1);
+  const areas = f.areas || ['academico', 'atletica', 'pessoal'];
+  let occ = S.occ(from, to, { ...f, status: '' }).filter(o => o.hours > 0);
+  if (mode === 'past') occ = occ.filter(o => o.task ? o.done : true);
+  const labels = [...Array(nW)].map((_, i) => fmtDM(addD(from, 7 * i)));
+  const series = ['academico', 'atletica', 'pessoal'].filter(a => areas.includes(a)).map(a => ({ name: AREAS[a].curto, color: col(a), a, values: Array(nW).fill(0) }));
+  occ.forEach(o => { const i = Math.floor(diffD(from, o.day) / 7); const s = series.find(x => x.a === o.area); if (s && i >= 0 && i < nW) s.values[i] += o.hours; });
+  const totArea = series.map(s => ({ l: s.name, v: s.values.reduce((a, b) => a + b, 0), c: s.color }));
+  const total = totArea.reduce((a, b) => a + b.v, 0), wk = labels.map((_, i) => series.reduce((a, s) => a + s.values[i], 0));
+  const peak = Math.max(0, ...wk), peakI = wk.indexOf(peak);
+  const byType = {}; occ.forEach(o => { byType[o.label] = (byType[o.label] || 0) + o.hours; });
+  const types = Object.entries(byType).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([l, v]) => ({ l, v, txt: num(v) + ' h' }));
+  const root = h('div', { class: 'stack' });
+  const ctl = h('div', { class: 'card' }, h('div', { class: 'ch' }, h('h3', null, mode === 'future' ? 'Carga planejada' : 'Tempo realizado'), h('div', { class: 'row' },
+    h('select', { class: 'fsel', onchange: e => { ui.wlMode = e.target.value; S.saveUI(); S.rerender(); } }, h('option', { value: 'future', selected: mode === 'future' }, 'Próximas semanas (planejado)'), h('option', { value: 'past', selected: mode === 'past' }, 'Últimas semanas (realizado)')),
+    h('select', { class: 'fsel', onchange: e => { ui.wlWeeks = +e.target.value; S.saveUI(); S.rerender(); } }, [4, 6, 8, 12].map(n => h('option', { value: n, selected: n === nW }, n + ' semanas'))),
+    h('label', { class: 'inl' }, 'Limite diário ', h('input', { type: 'number', min: 4, max: 16, value: lim, class: 'tiny', onchange: e => { ui.wlMax = +e.target.value || 10; S.saveUI(); S.rerender(); } }), ' h'))));
+  const kp = h('div', { class: 'kpis' }, S.kpi('Total no período', num(total) + ' h', mode === 'future' ? 'média ' + num(total / nW) + ' h/semana' : 'média ' + num(total / nW) + ' h/semana'),
+    S.kpi(mode === 'future' ? 'Semana mais pesada' : 'Semana mais intensa', peak ? num(peak) + ' h' : '—', peak ? 'semana de ' + labels[peakI] : ''), ...totArea.map(a => S.kpi(a.l, total ? Math.round(a.v / total * 100) + '%' : '—', num(a.v) + ' h', { c: a.c })));
+  ctl.append(h('div', { class: 'cb' }, kp)); root.append(ctl);
+  root.append(S.card('Horas por semana', S.legend(series.map(s => ({ l: s.name, c: s.color }))) + S.colchart({ labels, series, stacked: true, fmt: v => num(v) + 'h' })));
+  const g2 = h('div', { class: 'g2' });
+  g2.append(S.card('Onde o tempo está indo (por área)', S.hbars(totArea.map(a => ({ ...a, txt: num(a.v) + ' h · ' + (total ? Math.round(a.v / total * 100) : 0) + '%' })), { max: Math.max(1, ...totArea.map(a => a.v)) })));
+  g2.append(S.card('Por tipo de atividade', S.hbars(types)));
+  root.append(g2);
+  if (mode === 'future') {
+    const hd = S.hoursByDay(T, addD(T, 13), f), cells = h('div', { class: 'heat' });
+    for (let i = 0; i < 14; i++) { const d = addD(T, i), v = hd[d] || 0; cells.append(h('div', { class: 'hc' + (v > lim ? ' over' : v > lim * .7 ? ' high' : v > 0 ? ' some' : ''), title: dayLabel(d) + ': ' + num(v) + ' h' }, h('small', null, DSEM[pd(d).getDay()] + ' ' + pd(d).getDate()), h('b', null, v ? num(v) : '·'))); }
+    root.append(S.card('Próximos 14 dias · horas por dia (limite ' + lim + ' h)', cells));
+  }
+  const ins = [];
+  if (total) {
+    const top = [...totArea].sort((a, b) => b.v - a.v)[0]; ins.push(top.l + ' concentra ' + Math.round(top.v / total * 100) + '% das horas ' + (mode === 'future' ? 'planejadas.' : 'registradas.'));
+    series.forEach(s => { if (!s.values.reduce((a, b) => a + b, 0)) ins.push('Nenhuma hora de “' + s.name + '” ' + (mode === 'future' ? 'planejada' : 'registrada') + ' no período.'); });
+    if (peak > nW && peak > 1.5 * (total / nW)) ins.push('A semana de ' + labels[peakI] + ' está ' + Math.round((peak / (total / nW) - 1) * 100) + '% acima da sua média — considere redistribuir.');
+  }
+  ins.push('Só entram na conta itens com horário de início e fim, ou com “horas estimadas” preenchidas.');
+  root.append(S.card('Leitura rápida', h('ul', { class: 'ins' }, ins.map(x => h('li', null, x)))));
+  return root;
+};
+
+/* ---------- conflitos, sobrecarga e janelas livres ---------- */
+S.view.conflicts = function (f) {
+  f = f || {}; const T = today(), to = addD(T, 60), lim = ui.wlMax || 10;
+  const cf = S.conflicts(T, to, f), hd = S.hoursByDay(T, to, f);
+  const over = Object.entries(hd).filter(([, v]) => v > lim).sort();
+  const crit = {}; S.occ(T, to, f).filter(o => o.kind === 'prazo' && o.prio === 'Alta' && !o.done).forEach(o => (crit[o.day] = crit[o.day] || []).push(o));
+  const critD = Object.entries(crit).filter(([, l]) => l.length >= 3).sort();
+  const root = h('div', { class: 'stack' });
+  const a = h('section', { class: 'card' }, h('div', { class: 'ch' }, h('h3', null, '⚠ Conflitos de horário', h('small', { class: 'dim' }, ' · próximos 60 dias · ' + cf.length))));
+  const ab = h('div', { class: 'cb' });
+  if (!cf.length) ab.append(h('div', { class: 'empty sm ok' }, '✓ Nenhum conflito de horário encontrado.'));
+  cf.forEach(c => ab.append(h('div', { class: 'conf' }, h('div', { class: 'cd' }, dayLabel(c.day) + ' · ' + m2t(c.from) + '–' + m2t(c.to)), itemRow(c.a), itemRow(c.b))));
+  a.append(ab); root.append(a);
+  const bcard = h('section', { class: 'card' }, h('div', { class: 'ch' }, h('h3', null, 'Dias sobrecarregados'), h('small', { class: 'dim' }, 'acima de ' + lim + ' h planejadas')));
+  const bb = h('div', { class: 'cb' }); if (!over.length) bb.append(h('div', { class: 'empty sm ok' }, '✓ Nenhum dia acima do limite.'));
+  over.forEach(([d, v]) => bb.append(h('div', { class: 'ov-row', onclick: () => { ui.day = d; ui.month = d.slice(0, 7); location.hash = 'calendario'; } }, h('b', null, dayLabel(d)), ' — ' + num(v) + ' h planejadas ', h('small', { class: 'dim' }, '(' + (v - lim).toFixed(1).replace('.', ',') + ' h acima)'))));
+  bcard.append(bb); root.append(bcard);
+  const ccard = h('section', { class: 'card' }, h('div', { class: 'ch' }, h('h3', null, 'Dias críticos'), h('small', { class: 'dim' }, '3 ou mais prazos de prioridade alta no mesmo dia')));
+  const cb = h('div', { class: 'cb' }); if (!critD.length) cb.append(h('div', { class: 'empty sm ok' }, '✓ Nenhum acúmulo de prazos críticos.'));
+  critD.forEach(([d, l]) => { cb.append(h('div', { class: 'conf' }, h('div', { class: 'cd' }, dayLabel(d) + ' · ' + l.length + ' prazos de prioridade alta'), l.map(o => itemRow(o)))); });
+  ccard.append(cb); root.append(ccard);
+  const fcard = h('section', { class: 'card' }, h('div', { class: 'ch' }, h('h3', null, 'Janelas livres · próximos 7 dias'), h('small', { class: 'dim' }, 'blocos de 1 h ou mais entre 7h e 22h')));
+  const fb = h('div', { class: 'cb' });
+  for (let i = 0; i < 7; i++) { const d = addD(T, i), fr = S.free(d); fb.append(h('div', { class: 'free-row' }, h('b', null, dayLabel(d)), h('span', null, fr.length ? fr.map(([x, y]) => m2t(x) + '–' + m2t(y)).join('  ·  ') : 'sem janelas'))); }
+  fcard.append(fb); root.append(fcard);
+  return root;
+};
+
+/* ---------- visão anual ---------- */
+S.view.year = function (f) {
+  const Y = ui.year || (ui.year = new Date().getFullYear()), T = today(), ym0 = ui.ym || (T.slice(0, 4) == Y ? T.slice(0, 7) : Y + '-01');
+  const occ = S.occ(Y + '-01-01', Y + '-12-31', f), cnt = {}, mcnt = {}; occ.forEach(o => { cnt[o.day] = (cnt[o.day] || 0) + 1; const m = o.day.slice(0, 7); mcnt[m] = (mcnt[m] || 0) + 1; });
+  const one = f && f.areas && f.areas.length === 1 ? f.areas[0] : 'geral';
+  const card = h('section', { class: 'card ar-' + one }, h('div', { class: 'ch' }, h('h3', null, 'Planejamento anual · ' + Y), h('div', { class: 'row' }, navBtn('◀', () => { ui.year = Y - 1; ui.ym = null; S.rerender(); }), navBtn('Este ano', () => { ui.year = new Date().getFullYear(); ui.ym = null; S.rerender(); }), navBtn('▶', () => { ui.year = Y + 1; ui.ym = null; S.rerender(); }))));
+  const g = h('div', { class: 'yg' });
+  for (let m = 1; m <= 12; m++) {
+    const ym = Y + '-' + pad(m), gs = mon(ym + '-01'), box = h('div', { class: 'ym' + (ym === ym0 ? ' sel' : ''), onclick: () => { ui.ym = ym; S.rerender(); } }, h('div', { class: 'yt' }, h('b', null, MESES[m - 1]), h('small', null, (mcnt[ym] || 0) + ' itens')));
+    const dg = h('div', { class: 'ydg' }); for (let i = 0; i < 42; i++) { const d = addD(gs, i), out = d.slice(0, 7) !== ym, n = cnt[d] || 0; dg.append(h('i', { class: 'yd' + (out ? ' o' : '') + (!out && n ? ' n' + Math.min(4, Math.ceil(n / 2)) : '') + (d === T ? ' t' : ''), title: out ? '' : fmtD(d) + ': ' + n + ' item(ns)' })); }
+    box.append(dg); g.append(box);
+  }
+  card.append(h('div', { class: 'cb' }, g, h('div', { class: 'dim small' }, 'Quanto mais escuro, mais compromissos e prazos no dia. Clique em um mês para ver a lista.')));
+  const list = h('section', { class: 'card' }, h('div', { class: 'ch' }, h('h3', null, mlabel(ym0).replace(/^./, c => c.toUpperCase()))));
+  const lb = h('div', { class: 'cb' }), L = occ.filter(o => o.day.slice(0, 7) === ym0).sort((a, b) => a.day.localeCompare(b.day) || sortOcc(a, b));
+  if (!L.length) lb.append(h('div', { class: 'empty sm' }, 'Nada neste mês.')); let cur = ''; L.forEach(o => { if (o.day !== cur) { cur = o.day; lb.append(h('div', { class: 'dh' }, dayLabel(o.day))); } lb.append(itemRow(o)); });
+  list.append(lb); return h('div', { class: 'stack' }, card, list);
+};
+
+/* ============ SIOA · dados de exemplo (ids começam com demo_) ============ */
+S.demo = function () {
+  if (Object.values(db.cols).some(l => l.some(r => String(r.id).startsWith('demo_')))) { S.toast('Os dados de exemplo já estão carregados.'); return; }
+  const d = n => addD(today(), n), Y = new Date().getFullYear(), Mo = String(new Date().getMonth() + 1);
+  let i = 0; const R = (c, o) => [c, Object.assign({ id: 'demo_' + (++i) }, o)];
+  const rows = [
+    R('ac_disciplinas', { nome: 'Clínica Médica', periodo: '7º período', professor: 'Prof. Exemplo', meta_nota: 8.5, status: 'Em andamento' }),
+    R('ac_disciplinas', { nome: 'Cirurgia', periodo: '7º período', professor: 'Profa. Exemplo', meta_nota: 8, status: 'Em andamento' }),
+    R('ac_disciplinas', { nome: 'Pediatria', periodo: '7º período', meta_nota: 8, status: 'Em andamento' }),
+    R('ac_aulas', { disciplina: 'Clínica Médica', tipo: 'Aula teórica', tema: 'Aula semanal', data: d(-((new Date().getDay() + 6) % 7)), hora: '08:00', hora_fim: '10:00', local: 'Bloco 2U', rep: 'Semanal', dias: [1, 3], status: 'Agendada' }),
+    R('ac_aulas', { disciplina: 'Cirurgia', tipo: 'Prática', tema: 'Centro cirúrgico', data: d(-((new Date().getDay() + 5) % 7)), hora: '14:00', hora_fim: '17:00', local: 'HC-UFU', rep: 'Semanal', dias: [2], status: 'Agendada' }),
+    R('ac_conteudos', { disciplina: 'Clínica Médica', tema: 'Insuficiência cardíaca', data_aula: d(-3), estudar_ate: d(2), dominio: 'Estudando', confianca: '2', prioridade: 'Alta' }),
+    R('ac_conteudos', { disciplina: 'Clínica Médica', tema: 'Síndromes coronarianas agudas', data_aula: d(-10), estudar_ate: d(-4), dominio: 'Revisado', confianca: '4', prioridade: 'Alta' }),
+    R('ac_conteudos', { disciplina: 'Cirurgia', tema: 'Abdome agudo', data_aula: d(-7), estudar_ate: d(5), dominio: 'Não iniciado', confianca: '1', prioridade: 'Média' }),
+    R('ac_conteudos', { disciplina: 'Pediatria', tema: 'Rinite alérgica', data_aula: d(-14), dominio: 'Dominado', confianca: '5', prioridade: 'Baixa' }),
+    R('ac_provas', { titulo: 'Prova de Clínica Médica', disciplina: 'Clínica Médica', tipo: 'Prova teórica', data: d(6), hora: '08:00', hora_fim: '10:00', peso: 30, nota_max: 10, prioridade: 'Alta', status: 'Agendada', conteudo: 'IC, SCA, arritmias' }),
+    R('ac_provas', { titulo: 'Teste semanal de Cirurgia', disciplina: 'Cirurgia', tipo: 'Teste semanal', data: d(2), hora: '13:30', hora_fim: '14:00', peso: 10, nota_max: 10, prioridade: 'Média', status: 'Agendada' }),
+    R('ac_provas', { titulo: 'Prova de Pediatria 1', disciplina: 'Pediatria', tipo: 'Prova teórica', data: d(-12), hora: '08:00', peso: 30, nota: 7.5, nota_max: 10, prioridade: 'Alta', status: 'Corrigida' }),
+    R('ac_estudos', { tema: 'Insuficiência cardíaca', disciplina: 'Clínica Médica', tipo: 'Estudo novo', data: d(0), hora: '19:30', hora_fim: '21:30', prioridade: 'Alta', status: 'Planejado', rep: 'Não repete' }),
+    R('ac_estudos', { tema: 'Síndromes coronarianas', disciplina: 'Clínica Médica', tipo: 'Revisão 7d', data: d(-2), prioridade: 'Média', status: 'Planejado', rep: 'Não repete' }),
+    R('ac_estudos', { tema: 'Questões de Cirurgia', disciplina: 'Cirurgia', tipo: 'Questões', data: d(1), hora: '20:00', hora_fim: '21:30', prioridade: 'Média', status: 'Planejado', rep: 'Não repete' }),
+    R('ac_questoes', { data: d(-1), disciplina: 'Clínica Médica', tema: 'Cardiologia', fonte: 'MedTask', feitas: 40, acertos: 26, lacuna: 'Dosagem de diuréticos' }),
+    R('ac_questoes', { data: d(-3), disciplina: 'Clínica Médica', tema: 'Cardiologia', fonte: 'MedTask', feitas: 30, acertos: 22 }),
+    R('ac_questoes', { data: d(-5), disciplina: 'Cirurgia', tema: 'Abdome agudo', fonte: 'Banco da faculdade', feitas: 25, acertos: 21 }),
+    R('ac_questoes', { data: d(-8), disciplina: 'Pediatria', tema: 'Vacinação', fonte: 'Simulado', feitas: 20, acertos: 17 }),
+    R('ac_pesquisa', { titulo: 'IC · Indicadores de assistência ao RN', tipo: 'Iniciação científica', orientador: 'Prof. Exemplo', etapa: 'Análise', prazo: d(9), progresso: 55, prioridade: 'Alta', status: 'Em andamento' }),
+    R('ac_pesquisa', { titulo: 'Projeto do TCC', tipo: 'TCC', etapa: 'Ideia', prazo: d(45), progresso: 10, prioridade: 'Média', status: 'A fazer' }),
+    R('ac_congressos', { titulo: 'Congresso de exemplo', tipo: 'Congresso', data: d(40), data_fim: d(42), prazo_sub: d(12), prioridade: 'Alta', status: 'Planejado', local: 'Uberlândia' }),
+    R('ac_curriculo', { item: 'Apresentação de pôster', categoria: 'Apresentação em congresso', data: d(41), relevancia: '4', status: 'Planejado' }),
+    R('ac_curriculo', { item: 'Monitoria de Anatomia', categoria: 'Monitoria', data: d(-60), relevancia: '3', comprovante: true, status: 'Concluído' }),
+    R('ac_marcos', { titulo: 'Semana de provas', tipo: 'Semana de provas', data: d(14), data_fim: d(18) }),
+    R('ac_tarefas', { titulo: 'Entregar relatório de ostomias', disciplina: 'Cirurgia', prazo: d(3), prioridade: 'Alta', horas: 2, status: 'A fazer' }),
+    R('ac_tarefas', { titulo: 'Organizar certificados do semestre', prazo: d(-1), prioridade: 'Baixa', horas: 1, status: 'A fazer' }),
+    /* atlética */
+    R('at_diretoria', { cargo: 'Presidência', nome: 'Você', status: 'Ativo' }), R('at_diretoria', { cargo: 'Vice-presidência', nome: 'Marina', status: 'Ativo' }),
+    R('at_diretoria', { cargo: 'Financeiro', nome: 'Pedro', status: 'Ativo' }), R('at_diretoria', { cargo: 'Marketing', nome: 'Lara', status: 'Ativo' }),
+    R('at_projetos', { titulo: 'Uniformes 2027', responsavel: 'Lara', prazo: d(20), progresso: 40, prioridade: 'Alta', status: 'Em andamento', orcamento: 6000 }),
+    R('at_projetos', { titulo: 'Campanha de sócios', responsavel: 'Marina', prazo: d(-3), progresso: 70, prioridade: 'Média', status: 'Em andamento' }),
+    R('at_eventos', { titulo: 'Torneio de integração', tipo: 'Torneio', data: d(12), hora: '09:00', hora_fim: '18:00', local: 'Ginásio', responsavel: 'Marina', orcamento: 3500, receita_prev: 5000, prioridade: 'Alta', status: 'Planejado' }),
+    R('at_treinos', { modalidade: 'Vôlei', data: d(-((new Date().getDay() + 6) % 7)), hora: '19:00', hora_fim: '21:00', local: 'Quadra 1', rep: 'Semanal', dias: [1, 3], status: 'Agendado' }),
+    R('at_treinos', { modalidade: 'Futsal', data: d(-((new Date().getDay() + 3) % 7)), hora: '19:00', hora_fim: '21:00', local: 'Quadra 2', rep: 'Semanal', dias: [4], status: 'Agendado' }),
+    R('at_financeiro', { descricao: 'Patrocínio mensal — Clínica X', tipo: 'Receita', categoria: 'Patrocínio', valor: 2000, data: d(-6), status: 'Recebido' }),
+    R('at_financeiro', { descricao: 'Compra de bolas', tipo: 'Despesa', categoria: 'Material esportivo', valor: 640, data: d(-4), status: 'Pago' }),
+    R('at_financeiro', { descricao: 'Arbitragem do torneio', tipo: 'Despesa', categoria: 'Eventos', valor: 900, data: d(5), evento: 'Torneio de integração', vencimento: d(10), status: 'Previsto' }),
+    R('at_financeiro', { descricao: 'Inscrições do torneio', tipo: 'Receita', categoria: 'Inscrições', valor: 3200, data: d(12), evento: 'Torneio de integração', status: 'Previsto' }),
+    R('at_patrocinadores', { empresa: 'Clínica X', contato: 'Ana · (34) 90000-0000', valor: 2000, estagio: 'Fechado', proximo: '', responsavel: 'Pedro' }),
+    R('at_patrocinadores', { empresa: 'Academia Y', valor: 3000, estagio: 'Negociação', proximo: d(2), responsavel: 'Pedro', prioridade: 'Alta' }),
+    R('at_patrocinadores', { empresa: 'Papelaria Z', valor: 1000, estagio: 'Prospecção', proximo: d(7), responsavel: 'Lara', prioridade: 'Média' }),
+    R('at_reunioes', { titulo: 'Reunião de diretoria', tipo: 'Diretoria', data: d(6), hora: '08:30', hora_fim: '10:00', local: 'Sala do DA', rep: 'Quinzenal', status: 'Agendada', pauta: 'Torneio, uniformes, caixa' }),
+    R('at_tarefas', { titulo: 'Fechar fornecedor de uniformes', responsavel: 'Lara', projeto: 'Uniformes 2027', prazo: d(4), prioridade: 'Alta', status: 'Em andamento' }),
+    R('at_tarefas', { titulo: 'Reservar ginásio', responsavel: 'Marina', evento: 'Torneio de integração', prazo: d(1), prioridade: 'Alta', status: 'A fazer' }),
+    /* pessoal */
+    R('pe_treinos', { titulo: 'Treino de força', tipo: 'Força', data: d(-((new Date().getDay() + 6) % 7)), hora: '06:30', hora_fim: '07:30', rep: 'Semanal', dias: [1, 3, 5], status: 'Planejado' }),
+    R('pe_treinos', { titulo: 'Treino técnico', tipo: 'Técnico / tático', data: d(-((new Date().getDay() + 5) % 7)), hora: '19:30', hora_fim: '21:00', rep: 'Semanal', dias: [2, 4], status: 'Planejado' }),
+    R('pe_competicoes', { titulo: 'Campeonato universitário', modalidade: 'Vôlei', data: d(25), data_fim: d(27), local: 'Goiânia', prazo_insc: d(8), prioridade: 'Alta', status: 'Planejada', custo: 450 }),
+    ...[-4, -3, -2, -1, 0].map((n, k) => R('pe_recuperacao', { data: d(n), tipo: 'Registro diário', sono: [7, 6.5, 6, 6, 7][k], fadiga: String([2, 3, 3, 4, 3][k]), status: 'Realizado' })),
+    R('pe_medtask', { entrega: 'Reels: rotina de estudos', tipo: 'Reels', prazo: d(3), prioridade: 'Alta', status: 'Em produção' }),
+    R('pe_medtask', { entrega: 'Stories com cupom', tipo: 'Cupom / código', prazo: d(10), prioridade: 'Média', status: 'A fazer' }),
+    R('pe_conteudo', { tema: 'Como organizo minha semana', formato: 'Reels', pilar: 'Rotina de Medicina', data: d(4), hora: '18:00', produzir_ate: d(2), status: 'Roteiro' }),
+    R('pe_conteudo', { tema: 'Dia de plantão', formato: 'Carrossel', pilar: 'Bastidores', data: d(7), hora: '12:00', produzir_ate: d(5), status: 'Ideia' }),
+    R('pe_conteudo', { tema: 'Bastidores da Atlética', formato: 'Stories', pilar: 'Atlética', data: d(-2), hora: '19:00', status: 'Publicado', alcance: 3200, engaj: 410 }),
+    R('pe_parcerias', { marca: 'Marca de suplementos', valor: 800, prazo: d(14), prioridade: 'Média', status: 'Negociação' }),
+    ...[-28, -21, -14, -7, 0].map((n, k) => R('pe_instagram', { data: d(n), seguidores: [8200, 8450, 8700, 9050, 9300][k], alcance: [21000, 23000, 26000, 31000, 33000][k], engaj: [4.1, 4.3, 4.2, 4.8, 5.0][k] })),
+    R('pe_tarefas', { titulo: 'Fechar contrato da parceria', ambito: 'Profissional', prazo: d(5), prioridade: 'Média', horas: 1, status: 'A fazer' }),
+    /* metas */
+    R('metas', { titulo: 'Questões no mês', area: 'academico', periodo: 'Mensal', ano: Y, mes: Mo, alvo: 400, atual: 115, unidade: 'questões' }),
+    R('metas', { titulo: 'Sessões de revisão concluídas', area: 'academico', periodo: 'Mensal', ano: Y, mes: Mo, alvo: 20, atual: 8, unidade: 'revisões' }),
+    R('metas', { titulo: 'Fechar patrocínios', area: 'atletica', periodo: 'Mensal', ano: Y, mes: Mo, alvo: 10000, atual: 2000, unidade: 'R$' }),
+    R('metas', { titulo: 'Treinos concluídos', area: 'pessoal', periodo: 'Mensal', ano: Y, mes: Mo, alvo: 16, atual: 9, unidade: 'treinos' }),
+    R('metas', { titulo: 'Posts publicados', area: 'pessoal', periodo: 'Mensal', ano: Y, mes: Mo, alvo: 12, atual: 5, unidade: 'posts' }),
+    R('metas', { titulo: 'Resumos submetidos a congressos', area: 'academico', periodo: 'Anual', ano: Y, alvo: 3, atual: 1, unidade: 'resumos' }),
+    R('metas', { titulo: 'Chegar a 12 mil seguidores', area: 'pessoal', periodo: 'Anual', ano: Y, alvo: 12000, atual: 9300, unidade: 'seguidores' })
+  ];
+  S.addMany(rows); S.toast('Dados de exemplo carregados (' + rows.length + ' registros). Remova-os quando quiser.');
+};
+S.clearDemo = async function () {
+  if (!(await S.confirm('Remover somente os dados de exemplo? Seus registros reais não serão tocados.', 'Remover exemplos'))) return;
+  mutate(() => { for (const c in db.cols) db.cols[c] = db.cols[c].filter(r => !String(r.id).startsWith('demo_')); });
+  S.toast('Dados de exemplo removidos.');
+};
+
+/* ============ PAINEL 4 · CENTRAL ============ */
+(function () {
+  const T = today(), ALL = ['academico', 'atletica', 'pessoal'];
+  const uf = ui.f = ui.f || { areas: ALL.slice(), prio: '', status: '', per: 'all' };
+  if (!uf.areas || !uf.areas.length) uf.areas = ALL.slice();
+  function F() {
+    const f = { areas: uf.areas.slice(), prio: uf.prio || '', status: uf.status || '' };
+    if (uf.per === 'today') { f.from = T; f.to = T; } else if (uf.per === '7') { f.from = T; f.to = addD(T, 7); } else if (uf.per === '30') { f.from = T; f.to = addD(T, 30); }
+    else if (uf.per === 'month') { f.from = T.slice(0, 7) + '-01'; f.to = addD(addM(T.slice(0, 7), 1) + '-01', -1); }
+    return f;
+  }
+  function filterBar() {
+    const sv = () => { S.saveUI(); S.rerender(); };
+    const bar = h('div', { class: 'filters' }, h('span', { class: 'fl' }, 'Filtros'),
+      ...ALL.map(a => h('button', { class: 'fchip ar-' + a + (uf.areas.includes(a) ? ' on' : ''), onclick: () => { uf.areas = uf.areas.includes(a) ? uf.areas.filter(x => x !== a) : uf.areas.concat(a); if (!uf.areas.length) uf.areas = ALL.slice(); sv(); } }, S.AREAS[a].ico + ' ' + S.AREAS[a].curto)),
+      h('select', { class: 'fsel', title: 'Prioridade', onchange: e => { uf.prio = e.target.value; sv(); } }, h('option', { value: '' }, 'Toda prioridade'), PRIO.map(p => h('option', { value: p, selected: uf.prio === p }, 'Prioridade ' + p.toLowerCase()))),
+      h('select', { class: 'fsel', title: 'Status', onchange: e => { uf.status = e.target.value; sv(); } }, [['', 'Qualquer status'], ['pend', 'Pendentes'], ['done', 'Concluídos'], ['late', 'Atrasados']].map(([v, l]) => h('option', { value: v, selected: uf.status === v }, l))),
+      h('select', { class: 'fsel', title: 'Período (tarefas e prazos)', onchange: e => { uf.per = e.target.value; sv(); } }, [['all', 'Todo o período'], ['today', 'Hoje'], ['7', 'Próximos 7 dias'], ['30', 'Próximos 30 dias'], ['month', 'Mês atual']].map(([v, l]) => h('option', { value: v, selected: uf.per === v }, l))),
+      h('button', { class: 'btn sm', onclick: () => { uf.areas = ALL.slice(); uf.prio = ''; uf.status = ''; uf.per = 'all'; sv(); } }, 'Limpar'),
+      h('span', { class: 'sp' }), h('button', { class: 'btn pri sm', onclick: () => S.addPicker(null, null) }, '＋ Cadastrar'));
+    return bar;
+  }
+  const wrap = body => h('div', { class: 'stack' }, filterBar(), body);
+  const go = t => () => { location.hash = t; };
+
+  function areaProgress(a) {
+    const items = S.items([a]).filter(i => i.task && !i.inactive), ym = T.slice(0, 7);
+    const month = items.filter(i => i.date.slice(0, 7) === ym), done = month.filter(i => i.done).length;
+    const late = items.filter(S.late).length, w7 = items.filter(i => !i.done && i.date >= T && i.date <= addD(T, 7)).length, today_ = S.occ(T, T, { areas: [a] }).filter(o => !o.done).length;
+    const metas = S.metasFor(ym, [a]), mp = metas.length ? Math.round(metas.reduce((s, r) => s + S.metaPct(r), 0) / metas.length) : null;
+    return { pct: month.length ? Math.round(done / month.length * 100) : null, done, total: month.length, late, w7, today: today_, mp, nm: metas.length };
+  }
+
+  function visao() {
+    const f = F(), root = h('div', { class: 'stack' });
+    const items = S.items(f.areas), lateAll = items.filter(S.late), cf = S.conflicts(T, addD(T, 14), f);
+    const hd = S.hoursByDay(T, addD(T, 14), f), lim = ui.wlMax || 10, over = Object.entries(hd).filter(([, v]) => v > lim);
+    const todayOcc = S.occ(T, T, { ...f, status: f.status === 'late' ? '' : f.status }).filter(o => !o.done || f.status === 'done');
+    const w7 = S.occ(T, addD(T, 7), f).filter(o => o.kind === 'prazo' && !o.done);
+    const ws = mon(T), wk = S.occ(ws, addD(ws, 6), f).reduce((a, o) => a + (o.hours || 0), 0);
+    /* alertas */
+    const al = h('div', { class: 'alerts' }), addA = (k, ico, txt, tab) => al.append(h('div', { class: 'al ' + k, onclick: go(tab) }, h('span', null, ico), h('span', null, txt)));
+    if (lateAll.length) addA('bad', '⚠', lateAll.length + ' atividade(s) atrasada(s)' + (lateAll.filter(x => x.prio === 'Alta').length ? ' — ' + lateAll.filter(x => x.prio === 'Alta').length + ' de prioridade alta' : '') + '. Ver tarefas →', 'tarefas');
+    if (cf.length) addA('bad', '⚡', cf.length + ' conflito(s) de horário nos próximos 14 dias (ex.: ' + fmtDM(cf[0].day) + ' — “' + cf[0].a.title + '” × “' + cf[0].b.title + '”). Resolver →', 'alertas');
+    if (over.length) addA('warn', '🔥', over.length + ' dia(s) com mais de ' + lim + ' h planejadas nos próximos 14 dias (primeiro: ' + fmtDM(over.sort()[0][0]) + '). Ver carga →', 'carga');
+    const crit = {}; w7.filter(o => o.prio === 'Alta').forEach(o => crit[o.day] = (crit[o.day] || 0) + 1); const cd = Object.entries(crit).filter(([, n]) => n >= 3);
+    if (cd.length) addA('warn', '📌 Acúmulo de prazos críticos em ' + cd.map(([d, n]) => fmtDM(d) + ' (' + n + ')').join(', ') + '. Ver →', 'alertas');
+    const nx = S.list('ac_provas').filter(p => p.data >= T && p.data <= addD(T, 7) && !['Cancelada', 'Realizada', 'Corrigida'].includes(p.status));
+    nx.forEach(p => { const cs = S.list('ac_conteudos').filter(c => c.prova === p.titulo && !['Estudado', 'Revisado', 'Dominado'].includes(c.dominio)); if (cs.length) addA('warn', '📝 “' + p.titulo + '” ' + rel(p.data) + ' e ' + cs.length + ' conteúdo(s) ainda não estudado(s).', 'tarefas'); });
+    if (!al.children.length) addA('ok', '✓', 'Tudo sob controle: sem atrasos, conflitos ou sobrecarga detectados.', 'visao');
+    root.append(S.card('Alertas', al));
+
+    root.append(h('div', { class: 'kpis' }, S.kpi('Hoje', todayOcc.length, 'itens pendentes', { onclick: go('calendario') }), S.kpi('Atrasadas', lateAll.length, lateAll.length ? 'precisam de atenção' : 'nada atrasado', { tone: lateAll.length ? 'bad' : 'ok', onclick: go('tarefas') }),
+      S.kpi('Prazos em 7 dias', w7.length, w7.filter(o => o.prio === 'Alta').length + ' de prioridade alta', { onclick: go('tarefas') }), S.kpi('Conflitos (14 dias)', cf.length, cf.length ? 'rever agenda' : 'agenda limpa', { tone: cf.length ? 'bad' : 'ok', onclick: go('alertas') }),
+      S.kpi('Horas planejadas na semana', num(wk) + ' h', 'limite diário ' + lim + ' h', { onclick: go('carga') })));
+
+    /* áreas */
+    const ar = h('div', { class: 'brief' });
+    ALL.forEach(a => {
+      if (!f.areas.includes(a)) return; const p = areaProgress(a);
+      ar.append(h('a', { href: S.AREAS[a].file, class: 'acard ar-' + a }, setH(h('div'), S.ring(p.pct == null ? 0 : p.pct, 'var(--c)', 74, p.pct == null ? '—' : p.pct + '%')),
+        h('div', null, h('div', { class: 'at' }, S.AREAS[a].ico + ' ' + S.AREAS[a].nome), h('div', { class: 'as' }, 'tarefas do mês: ' + p.done + '/' + p.total + (p.mp != null ? ' · metas: ' + p.mp + '%' : '')), h('div', { class: 'as' }, p.today + ' hoje · ' + p.w7 + ' em 7d · ' + (p.late ? p.late + ' atrasadas' : 'sem atrasos')), h('div', { class: 'as', style: 'margin-top:4px;color:var(--c)' }, 'Abrir painel →'))));
+    });
+    root.append(S.card('Progresso por área · mês atual', ar));
+
+    /* prioridades */
+    const pr = { Alta: 0, 'Média': 1, Baixa: 2 }, sortP = (a, b) => pr[a.prio] - pr[b.prio] || a.day.localeCompare(b.day) || (a.time || '').localeCompare(b.time || '');
+    const dia = todayOcc.concat(lateAll.filter(x => x.prio === 'Alta' && !todayOcc.some(t => t.k.split('@')[0] === x.k))).sort(sortP);
+    const sem = S.occ(T, addD(T, 7), { ...f, status: f.status || 'pend' }).filter(o => (o.kind === 'prazo' || o.task) && o.day > T && o.prio !== 'Baixa').sort(sortP);
+    const lst = (arr, n, empty) => { const b = h('div'); if (!arr.length) b.append(h('div', { class: 'empty sm' }, empty)); arr.slice(0, n).forEach(o => b.append(S.itemRow(o, { date: true, rel: false }))); if (arr.length > n) b.append(h('div', { class: 'dim small' }, '+ ' + (arr.length - n) + ' itens')); return b; };
+    root.append(h('div', { class: 'g2' }, S.card('🔥 Prioridades de hoje', lst(dia, 8, 'Nada pendente hoje.')), S.card('📌 Prioridades da semana (prazos e tarefas)', lst(sem, 8, 'Sem prazos de prioridade média/alta nos próximos 7 dias.'))));
+
+    /* metas e tempo */
+    const ml = S.metasFor(T.slice(0, 7), f.areas), yl = S.metasFor(T.slice(0, 7), f.areas).length;
+    const mhtml = ml.length ? S.hbars(ml.slice(0, 8).map(r => ({ l: r.titulo, v: S.metaPct(r), c: S.col(r.area || 'geral'), txt: S.metaPct(r) + '%' })), { max: 100 }) : '<div class="empty sm">Sem metas neste mês. Cadastre em “Metas”.</div>';
+    const tot = ALL.map(a => ({ a, v: S.occ(ws, addD(ws, 6), { ...f, areas: [a], status: '' }).reduce((s, o) => s + (o.hours || 0), 0) })).filter(x => f.areas.includes(x.a)), T2 = tot.reduce((s, x) => s + x.v, 0);
+    root.append(h('div', { class: 'g2' }, S.card('Metas do mês', mhtml, { right: h('a', { href: '#metas', class: 'small' }, 'ver todas →') }),
+      S.card('Onde meu tempo está indo · esta semana', (T2 ? S.legend(tot.map(x => ({ l: S.AREAS[x.a].curto + ' ' + num(x.v) + ' h (' + Math.round(x.v / T2 * 100) + '%)', c: S.col(x.a) }))) + S.stack(tot.map(x => ({ l: S.AREAS[x.a].curto, v: x.v, c: S.col(x.a) }))) : '<div class="empty sm">Sem horas planejadas na semana (cadastre horários de início e fim).</div>') + '<div class="small dim" style="margin-top:8px">Veja o histórico e as próximas semanas na aba Carga.</div>', { right: h('a', { href: '#carga', class: 'small' }, 'detalhar →') })));
+    root.append(S.view.upcoming(f, 7, 12, 'Agenda integrada · próximos 7 dias'));
+    return wrap(root);
+  }
+  const setH = (e, html) => { e.innerHTML = html; return e; };
+  const tab = (id, label, render) => ({ id, label, render });
+  S.shell({
+    area: 'central', title: '🧭 Painel Central', sub: 'Visão completa da vida em minutos', tabs: [
+      tab('visao', 'Visão geral', visao), tab('calendario', 'Calendário', () => wrap(S.view.month(F()))), tab('semana', 'Agenda semanal', () => wrap(S.view.week(F()))), tab('tarefas', 'Tarefas e prazos', () => wrap(S.view.tasks(F()))),
+      tab('metas', 'Metas', () => wrap(S.view.metas(F()))), tab('carga', 'Carga de trabalho', () => wrap(S.view.workload(F()))), tab('alertas', 'Conflitos e janelas', () => wrap(S.view.conflicts(F()))), tab('ano', 'Ano', () => wrap(S.view.year(F())))]
+  });
+})();
+
+</script>
+</body>
+</html>
